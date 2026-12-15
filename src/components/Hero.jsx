@@ -1,5 +1,5 @@
-import { Ticket, ArrowRight, MapPin } from 'lucide-react'
-import { MENU_URL, CONTACT_INFO } from '../data/loungeData'
+import { Ticket, ArrowRight } from 'lucide-react'
+import { MENU_URL } from '../data/loungeData'
 
 export default function Hero({ onOpenModal, onOpenMenu }) {
   const handleMenuClick = (e) => {
@@ -78,10 +78,10 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
         </div>
       </div>
 
-      {/* ==================== MOBILE HERO (VERTICAL VIDEO + EXACT TEXT PLACEMENT) ==================== */}
+      {/* ==================== MOBILE HERO (CLEAN VERTICAL VIDEO + PRIV LOUNGE ONLY) ==================== */}
       <div className="md:hidden relative w-full bg-[#000000] flex flex-col items-center text-center">
         {/* 9:16 Vertical Stage matching exact reference proportions */}
-        <div className="relative w-full aspect-[9/16] max-h-[82svh] bg-[#000000] overflow-hidden">
+        <div className="relative w-full aspect-[9/16] max-h-[86svh] bg-[#000000] overflow-hidden">
           <video
             src="/videos/hero-mobile.mp4"
             autoPlay
@@ -114,40 +114,6 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"
           />
-        </div>
-
-        {/* Clean tagline & CTA buttons right below the video */}
-        <div className="animate-hero-content relative z-10 w-full bg-[#050505] px-5 pt-4 pb-10 max-w-md mx-auto">
-          <div className="inline-flex items-center gap-1.5 mb-2.5">
-            <MapPin className="w-3.5 h-3.5 text-[#E5C27A]" />
-            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
-              {CONTACT_INFO.city}
-            </span>
-          </div>
-
-          <p className="text-sm text-zinc-200 leading-relaxed mb-5">
-            Sua noite começa aqui com drinks autorais e camarotes VIP
-          </p>
-
-          <div className="flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => onOpenModal({ mode: 'ticket', title: 'Comprar Ingressos Antecipados' })}
-              className="neon-button cursor-pointer w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
-            >
-              <Ticket className="w-4 h-4" />
-              Comprar Ingressos
-            </button>
-
-            <a
-              href={MENU_URL}
-              onClick={handleMenuClick}
-              className="neon-outline-button w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
-            >
-              Ver Cardápio Completo
-              <ArrowRight className="w-4 h-4 text-[#FF66B2]" />
-            </a>
-          </div>
         </div>
       </div>
     </section>
