@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --priv-black: #050505;
+    --priv-charcoal: #0f0f12;
+    --priv-pink: #ff1e8e;
+    --priv-pink-soft: #ff66b2;
+    --priv-gold: #e5c27a;
+  }
+
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050505;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-lounge {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.28em;
+}
+
+.neon-text {
+  text-shadow:
+    0 0 10px rgba(255, 30, 142, 0.75),
+    0 0 28px rgba(255, 30, 142, 0.45),
+    0 0 54px rgba(255, 102, 178, 0.25);
+}
+
+.neon-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #ff66b2;
+  text-shadow:
+    0 0 12px rgba(255, 30, 142, 0.55),
+    0 0 24px rgba(255, 30, 142, 0.3);
+}
+
+.neon-button {
+  background: linear-gradient(135deg, #ff1e8e 0%, #e00d77 100%);
+  box-shadow:
+    0 0 20px rgba(255, 30, 142, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neon-button:hover {
+  background: linear-gradient(135deg, #ff359b 0%, #ff1e8e 100%);
+  box-shadow:
+    0 0 32px rgba(255, 30, 142, 0.72),
+    0 0 60px rgba(255, 102, 178, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.neon-outline-button {
+  border: 1px solid rgba(255, 30, 142, 0.65);
+  background: rgba(15, 15, 18, 0.55);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px rgba(255, 30, 142, 0.14);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neon-outline-button:hover {
+  border-color: #ff66b2;
+  background: rgba(255, 30, 142, 0.14);
+  box-shadow:
+    0 0 26px rgba(255, 30, 142, 0.4),
+    inset 0 0 16px rgba(255, 30, 142, 0.12);
+  transform: translateY(-2px);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(20, 20, 26, 0.78) 0%, rgba(11, 11, 15, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 30, 142, 0.45);
+  box-shadow:
+    0 18px 40px -15px rgba(0, 0, 0, 0.85),
+    0 0 28px -4px rgba(255, 30, 142, 0.22);
+  transform: translateY(-4px);
+}
+
+.ticket-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 30, 142, 0.18), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(229, 194, 122, 0.14), transparent 45%),
+    linear-gradient(145deg, #131318 0%, #09090c 100%);
+  border: 1px solid rgba(255, 30, 142, 0.35);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.9),
+    0 0 40px -12px rgba(255, 30, 142, 0.25);
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-glow-pulse {
+  animation: subtlePulse 4s ease-in-out infinite;
+}
