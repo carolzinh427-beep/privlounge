@@ -37,7 +37,7 @@ export default function LocationSection({ onOpenModal }) {
                 />
                 <div>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-[#FF1E8E]/20 border border-[#FF1E8E]/45 text-[#FF66B2] mb-1">
-                    {CONTACT_INFO.status}
+                    {CONTACT_INFO.city}
                   </span>
                   <h3 className="font-display text-3xl tracking-wider text-white uppercase">
                     PRIV CLUB
@@ -51,8 +51,7 @@ export default function LocationSection({ onOpenModal }) {
                 <li>Camarotes Exclusivos</li>
                 <li>Sua noite começa aqui</li>
                 <li className="text-[#E5C27A] font-medium">
-                  {CONTACT_INFO.city}{' '}
-                  <span className="text-zinc-400 font-normal">{CONTACT_INFO.status}</span>
+                  {CONTACT_INFO.city}
                 </li>
               </ul>
 
@@ -92,7 +91,7 @@ export default function LocationSection({ onOpenModal }) {
                 onClick={() =>
                   onOpenModal({
                     mode: 'vip',
-                    title: 'Lista VIP de Inauguração',
+                    title: 'Lista VIP PRIV LOUNGE',
                   })
                 }
                 className="neon-outline-button cursor-pointer flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-white"
@@ -119,9 +118,9 @@ export default function LocationSection({ onOpenModal }) {
               <div className="leading-tight">
                 <p className="text-xs font-bold text-white tracking-wide flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-[#E5C27A]" />
-                  PRIV LOUNGE Vila Velha ES
+                  PRIV LOUNGE
                 </p>
-                <p className="text-[11px] text-[#FF66B2]">Inauguração em breve</p>
+                <p className="text-[11px] text-[#FF66B2]">{CONTACT_INFO.city}</p>
               </div>
             </div>
           </div>

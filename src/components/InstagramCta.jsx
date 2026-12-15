@@ -26,7 +26,7 @@ export default function InstagramCta() {
                 Acompanhe o <span className="text-[#FF1E8E] neon-text">PRIV LOUNGE</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                Bastidores, agenda semanal, novidades e prévia da inauguração em Vila Velha ES
+                Bastidores, agenda semanal, novidades e momentos exclusivos em Vila Velha ES
               </p>
             </div>
           </div>

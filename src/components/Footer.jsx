@@ -18,7 +18,7 @@ export default function Footer() {
             </span>
             <span className="font-lounge text-[9px] text-[#FF66B2] uppercase">LOUNGE</span>
           </a>
-          <span>{CONTACT_INFO.address} {CONTACT_INFO.status}</span>
+          <span>{CONTACT_INFO.address}</span>
           <a
             href={CONTACT_INFO.whatsappUrl}
             target="_blank"

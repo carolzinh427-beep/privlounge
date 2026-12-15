@@ -122,7 +122,7 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
           <div className="inline-flex items-center gap-1.5 mb-2.5">
             <MapPin className="w-3.5 h-3.5 text-[#E5C27A]" />
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
-              {CONTACT_INFO.city} {CONTACT_INFO.status}
+              {CONTACT_INFO.city}
             </span>
           </div>
 

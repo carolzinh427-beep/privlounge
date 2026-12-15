@@ -3,7 +3,6 @@ export const MENU_URL = '/cardapio'
 export const CONTACT_INFO = {
   brandTag: 'PRIV CLUB',
   city: 'Vila Velha ES',
-  status: 'Em breve',
   address: 'Vila Velha ES',
   hours: 'Qui a Dom 21h às 05h',
   phoneDisplay: '27 99501 9111',
