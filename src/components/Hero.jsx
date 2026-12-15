@@ -81,30 +81,58 @@ export default function Hero({ onOpenModal }) {
         </div>
       </div>
 
-      {/* ==================== MOBILE HERO ==================== */}
-      <div className="md:hidden relative z-10 flex flex-col items-center text-center pt-6">
-        <div className="px-5 max-w-md mx-auto">
-          <div className="animate-hero-content inline-flex items-center gap-1.5 mb-3">
+      {/* ==================== MOBILE HERO (VERTICAL VIDEO) ==================== */}
+      <div className="md:hidden relative w-full min-h-[calc(100svh-4.5rem)] bg-[#000000] overflow-hidden flex flex-col justify-between text-center">
+        {/* Full-bleed vertical 9:16 Panther Video */}
+        <video
+          src="/videos/hero-mobile.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE"
+          className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom select-none"
+        />
+
+        {/* Subtle bottom fade into #050505 so the bottom buttons read cleanly without covering the face */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#050505] via-[#050505]/75 to-transparent"
+        />
+
+        {/* Top: Exact PRIV LOUNGE neon typography sitting in the pure black upper space above the panther */}
+        <div className="relative z-10 pt-8 px-5 flex flex-col items-center">
+          <div className="animate-hero-content inline-flex items-center gap-1.5 mb-2">
             <MapPin className="w-3.5 h-3.5 text-[#E5C27A]" />
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
               {CONTACT_INFO.city} • {CONTACT_INFO.status}
             </span>
           </div>
 
-          <h2 aria-hidden="true" className="animate-hero-fade select-none mb-4 flex flex-col items-center">
-            <span className="block font-display text-[92px] leading-[0.86] tracking-[0.015em] neon-hero-title uppercase">
+          <h2 aria-hidden="true" className="animate-hero-fade select-none flex flex-col items-center">
+            <span
+              className="block font-display leading-[0.86] tracking-[0.015em] neon-hero-title uppercase"
+              style={{ fontSize: 'clamp(84px, 26vw, 128px)' }}
+            >
               PRIV
             </span>
-            <span className="block font-lounge-slab font-bold text-[28px] leading-none tracking-[0.06em] neon-lounge-outline uppercase mt-2.5">
+            <span
+              className="block font-lounge-slab font-bold leading-none tracking-[0.06em] neon-lounge-outline uppercase mt-2"
+              style={{ fontSize: 'clamp(24px, 7.2vw, 36px)' }}
+            >
               LOUNGE
             </span>
           </h2>
+        </div>
 
-          <p className="animate-hero-content text-sm sm:text-base text-zinc-200 leading-relaxed mb-6">
-            Sua noite começa aqui — exclusividade, drinks autorais e camarotes VIP.
+        {/* Bottom: Clean tagline & CTA buttons anchored below the panther */}
+        <div className="animate-hero-content relative z-10 px-5 pb-8 pt-36 max-w-md w-full mx-auto">
+          <p className="text-sm text-zinc-200 leading-relaxed mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            Sua noite começa aqui — drinks autorais e camarotes VIP.
           </p>
 
-          <div className="animate-hero-content flex flex-col gap-3 mb-6">
+          <div className="flex flex-col gap-2.5">
             <button
               type="button"
               onClick={() => onOpenModal({ mode: 'ticket', title: 'Comprar Ingressos Antecipados' })}
@@ -124,15 +152,6 @@ export default function Hero({ onOpenModal }) {
               <ExternalLink className="w-4 h-4 text-[#FF66B2]" />
             </a>
           </div>
-        </div>
-
-        {/* Full-bleed edge-to-edge Panther anchored flush to left, right & bottom edges */}
-        <div className="w-full overflow-hidden flex justify-center items-end">
-          <img
-            src="/images/panther-mobile.png"
-            alt="Mascote Pantera Rosa 3D do PRIV LOUNGE"
-            className="animate-hero-fade w-full h-auto block object-cover object-bottom select-none drop-shadow-[0_0_28px_rgba(255,30,142,0.18)]"
-          />
         </div>
       </div>
     </section>
