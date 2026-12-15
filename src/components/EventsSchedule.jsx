@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Calendar, Clock, Ticket, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Clock, Ticket, ChevronLeft, ChevronRight } from 'lucide-react'
 import { UPCOMING_EVENTS } from '../data/loungeData'
 
 export default function EventsSchedule({ onSelectEvent }) {
@@ -24,10 +24,6 @@ export default function EventsSchedule({ onSelectEvent }) {
         {/* Compact Header + Desktop Horizontal Scroll Controls */}
         <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FF66B2] mb-2">
-              <Calendar className="w-3.5 h-3.5 text-[#FF1E8E]" />
-              Próximos Shows
-            </div>
             <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
               Lineup <span className="text-[#FF1E8E] neon-text">DJs e Shows</span>
             </h2>

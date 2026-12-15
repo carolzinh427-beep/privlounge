@@ -1,4 +1,4 @@
-import { MapPin, Phone, Clock, Sparkles, MessageCircle, Crown } from 'lucide-react'
+import { Phone, Clock, Sparkles, MessageCircle, Crown } from 'lucide-react'
 import { CONTACT_INFO } from '../data/loungeData'
 
 export default function LocationSection({ onOpenModal }) {
@@ -15,10 +15,6 @@ export default function LocationSection({ onOpenModal }) {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#E5C27A] mb-3">
-            <MapPin className="w-3.5 h-3.5 text-[#FF1E8E]" />
-            Onde Estamos
-          </div>
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
             Localização e <span className="text-[#FF1E8E] neon-text">Contato VIP</span>
           </h2>

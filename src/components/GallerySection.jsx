@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Camera, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { GALLERY_ITEMS } from '../data/loungeData'
 
 export default function GallerySection() {
@@ -78,10 +78,6 @@ export default function GallerySection() {
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
         <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FF66B2] mb-2">
-            <Camera className="w-3.5 h-3.5 text-[#E5C27A]" />
-            Por Dentro do Priv Club
-          </div>
           <h2 className="font-display text-3xl sm:text-5xl text-white tracking-wider uppercase">
             Galeria <span className="text-[#FF1E8E] neon-text">Exclusiva</span>
           </h2>

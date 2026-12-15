@@ -19,10 +19,7 @@ export default function InstagramCta() {
               <Instagram className="w-7 h-7" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E5C27A]">
-                Instagram Oficial
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl tracking-wider uppercase text-white mt-0.5">
+              <h2 className="font-display text-3xl sm:text-4xl tracking-wider uppercase text-white">
                 Acompanhe o <span className="text-[#FF1E8E] neon-text">PRIV LOUNGE</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">

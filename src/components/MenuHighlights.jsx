@@ -1,4 +1,4 @@
-import { Wine, UtensilsCrossed, ArrowRight, Sparkles } from 'lucide-react'
+import { Wine, UtensilsCrossed, ArrowRight } from 'lucide-react'
 import { TOP_DRINKS, TOP_PETISCOS, MENU_URL } from '../data/loungeData'
 
 function MenuCard({ item }) {
@@ -53,10 +53,6 @@ export default function MenuHighlights({ onOpenMenu }) {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FF66B2] mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#E5C27A]" />
-            Prévia do Cardápio
-          </div>
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
             Os Mais <span className="text-[#FF1E8E] neon-text">Pedidos</span>
           </h2>

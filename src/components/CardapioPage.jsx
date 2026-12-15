@@ -100,10 +100,6 @@ export default function CardapioPage({ onBackHome, onOpenModal }) {
         <div className="max-w-6xl mx-auto relative z-10">
           {/* Page Title */}
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E5C27A] mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF66B2]" />
-              Cardápio Digital Oficial
-            </span>
             <h1 className="font-display text-4xl sm:text-6xl text-white tracking-wider uppercase">
               Cardápio <span className="text-[#FF1E8E] neon-text">Completo</span>
             </h1>
