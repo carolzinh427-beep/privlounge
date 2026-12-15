@@ -5,21 +5,39 @@ export default function Hero({ onOpenModal }) {
   return (
     <section
       id="topo"
-      className="relative bg-transparent overflow-hidden pt-20"
+      className="relative bg-[#050505] overflow-hidden pt-18"
     >
-      {/* Subtle ambient neon glow behind the hero — zero dark boxes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 left-12 w-[480px] h-[480px] rounded-full bg-[#FF1E8E]/14 blur-[160px] animate-glow-pulse"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-10 w-[440px] h-[440px] rounded-full bg-[#FF66B2]/10 blur-[150px]"
-      />
+      {/* ==================== DESKTOP HERO (VIDEO) ==================== */}
+      <div className="hidden md:flex relative min-h-[calc(100vh-4.5rem)] max-h-[860px] items-center bg-[#000000] overflow-hidden">
+        {/* Full-bleed 1080p Panther Video anchored to the right & bottom */}
+        <video
+          src="/videos/hero-desktop.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE olhando para o lado"
+          className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-cover object-right-bottom select-none"
+        />
 
-      {/* ==================== DESKTOP HERO ==================== */}
-      <div className="hidden md:flex relative min-h-[calc(100vh-5rem)] max-h-[820px] items-center">
-        {/* Left Content Column: Pure HTML/CSS PRIV LOUNGE with fade-in (no background) */}
+        {/* Subtle seamless vignettes into #050505 without obscuring the panther */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#050505]/70 to-transparent"
+        />
+
+        {/* Soft ambient pink glow behind the PRIV LOUNGE typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/4 left-12 w-[460px] h-[460px] rounded-full bg-[#FF1E8E]/12 blur-[150px] animate-glow-pulse"
+        />
+
+        {/* Left Content Column: Pure HTML/CSS PRIV LOUNGE with fade-in */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-8 py-16">
           <div className="max-w-xl">
             {/* Brand & Location line — no box background */}
@@ -73,15 +91,6 @@ export default function Hero({ onOpenModal }) {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Right Mascot: Anchored flush to the RIGHT & BOTTOM edges so it never looks cut off */}
-        <div className="pointer-events-none absolute right-0 bottom-0 z-[5] w-[54%] lg:w-[52%] xl:w-[49%] max-w-[760px] flex justify-end items-end">
-          <img
-            src="/images/panther-desktop.png"
-            alt="Mascote Pantera Rosa 3D do PRIV LOUNGE usando jaqueta de couro e óculos escuros"
-            className="animate-hero-fade w-full h-auto max-h-[calc(100vh-5.5rem)] object-contain object-right-bottom select-none drop-shadow-[0_0_40px_rgba(255,30,142,0.2)]"
-          />
         </div>
       </div>
 
