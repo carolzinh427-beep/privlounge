@@ -30,9 +30,9 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505] via-[#050505]/35 to-transparent"
         />
 
-        {/* Exact Left-Side PRIV LOUNGE Block matching reference placement & fonts */}
+        {/* Left-Side PRIV LOUNGE Block positioned closer to the panther */}
         <div className="relative z-10 h-full w-full flex items-center">
-          <div className="w-[45%] pl-[3.5%] pr-[1.5%] flex flex-col items-center text-center -mt-[2%]">
+          <div className="w-[54%] pl-[11%] pr-[2%] flex flex-col items-center text-center -mt-[3%]">
             <h1 className="animate-hero-fade select-none flex flex-col items-center">
               <span
                 className="block font-display leading-[0.86] tracking-[0.015em] neon-hero-title uppercase"
@@ -49,10 +49,9 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
             </h1>
 
             {/* Subtitle & Action Buttons cleanly centered below LOUNGE */}
-            <div className="animate-hero-content mt-6 lg:mt-8 flex flex-col items-center gap-4">
-              <p className="text-xs lg:text-sm text-zinc-300/90 max-w-sm leading-relaxed">
-                Sua noite começa aqui com drinks autorais e camarotes VIP em{' '}
-                <span className="text-[#E5C27A] font-medium">{CONTACT_INFO.city}</span>
+            <div className="animate-hero-content mt-5 lg:mt-6 flex flex-col items-center gap-4">
+              <p className="text-sm lg:text-base text-zinc-200 tracking-wide">
+                Sua noite começa aqui
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
