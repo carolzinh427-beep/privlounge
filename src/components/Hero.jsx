@@ -8,17 +8,16 @@ export default function Hero({ onOpenModal }) {
       className="relative bg-[#050505] overflow-hidden pt-18"
     >
       {/* ==================== DESKTOP HERO (VIDEO + EXACT TYPOGRAPHY POSITION) ==================== */}
-      <div className="hidden md:block relative w-full aspect-[16/9] max-h-[calc(100vh-4.5rem)] min-h-[540px] bg-[#000000] overflow-hidden">
-        {/* Full-bleed 1080p Panther Video anchored to the right & bottom */}
+      <div className="hidden md:block relative w-full h-[calc(100vh-4.5rem)] max-h-[820px] min-h-[520px] bg-[#000000] overflow-hidden">
+        {/* 1080p Panther Video — object-contain so head/ears are NEVER cut off, plays once and stops */}
         <video
           src="/videos/hero-desktop.mp4"
           autoPlay
           muted
-          loop
           playsInline
           preload="auto"
           aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE olhando para o lado"
-          className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-cover object-right-bottom select-none"
+          className="animate-hero-fade pointer-events-none absolute right-0 bottom-0 h-full w-auto max-w-full object-contain object-right-bottom select-none"
         />
 
         {/* Seamless bottom & top fades into #050505 */}
@@ -83,16 +82,15 @@ export default function Hero({ onOpenModal }) {
 
       {/* ==================== MOBILE HERO (VERTICAL VIDEO) ==================== */}
       <div className="md:hidden relative w-full min-h-[calc(100svh-4.5rem)] bg-[#000000] overflow-hidden flex flex-col justify-between text-center">
-        {/* Full-bleed vertical 9:16 Panther Video */}
+        {/* Full-bleed vertical 9:16 Panther Video — object-contain so head is never cropped, plays once and stops */}
         <video
           src="/videos/hero-mobile.mp4"
           autoPlay
           muted
-          loop
           playsInline
           preload="auto"
           aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE"
-          className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom select-none"
+          className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-contain object-bottom select-none"
         />
 
         {/* Subtle bottom fade into #050505 so the bottom buttons read cleanly without covering the face */}
