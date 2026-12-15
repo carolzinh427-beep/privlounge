@@ -20,12 +20,12 @@ export default function LocationSection({ onOpenModal }) {
             Onde Estamos
           </div>
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
-            Localização &amp; <span className="text-[#FF1E8E] neon-text">Contato VIP</span>
+            Localização e <span className="text-[#FF1E8E] neon-text">Contato VIP</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Brand Bio + Info Card */}
+          {/* Left: Brand Bio + Info Card (zero emojis, zero dashes/symbols) */}
           <div className="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-7">
             <div className="space-y-6">
               {/* Brand header with circular logo */}
@@ -36,7 +36,7 @@ export default function LocationSection({ onOpenModal }) {
                   className="w-16 h-16 rounded-full object-cover ring-2 ring-[#FF1E8E]/60 shadow-[0_0_24px_rgba(255,30,142,0.45)]"
                 />
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-[#FF1E8E]/20 border border-[#FF1E8E]/45 text-[#FF66B2] mb-1">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-[#FF1E8E]/20 border border-[#FF1E8E]/45 text-[#FF66B2] mb-1">
                     {CONTACT_INFO.status}
                   </span>
                   <h3 className="font-display text-3xl tracking-wider text-white uppercase">
@@ -45,26 +45,14 @@ export default function LocationSection({ onOpenModal }) {
                 </div>
               </div>
 
-              {/* Bio Highlights */}
+              {/* Clean Brand Highlights */}
               <ul className="space-y-3 text-sm sm:text-base text-zinc-200 border-y border-white/10 py-5">
-                <li className="flex items-center gap-3">
-                  <span className="text-base" aria-hidden="true">🖤</span>
-                  <span className="font-semibold text-white">PRIV CLUB</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="text-base" aria-hidden="true">🍾</span>
-                  <span>Camarotes Exclusivos</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="text-base" aria-hidden="true">✨</span>
-                  <span>Sua noite começa aqui</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="text-base" aria-hidden="true">📍</span>
-                  <span className="text-[#E5C27A] font-medium">
-                    {CONTACT_INFO.city}{' '}
-                    <span className="text-zinc-400 font-normal">({CONTACT_INFO.status})</span>
-                  </span>
+                <li className="font-semibold text-white">PRIV CLUB</li>
+                <li>Camarotes Exclusivos</li>
+                <li>Sua noite começa aqui</li>
+                <li className="text-[#E5C27A] font-medium">
+                  {CONTACT_INFO.city}{' '}
+                  <span className="text-zinc-400 font-normal">{CONTACT_INFO.status}</span>
                 </li>
               </ul>
 
@@ -78,7 +66,7 @@ export default function LocationSection({ onOpenModal }) {
                     rel="noopener noreferrer"
                     className="hover:text-[#FF66B2] transition-colors font-medium"
                   >
-                    WhatsApp Concierge: {CONTACT_INFO.phoneDisplay}
+                    WhatsApp Concierge {CONTACT_INFO.phoneDisplay}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
@@ -118,7 +106,7 @@ export default function LocationSection({ onOpenModal }) {
           {/* Right: Dark-Themed Vila Velha Map Card */}
           <div className="lg:col-span-7 relative rounded-3xl overflow-hidden border border-[#FF1E8E]/30 bg-[#0D0D12] min-h-[360px] shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
             <iframe
-              title="Mapa de Vila Velha - ES — PRIV LOUNGE"
+              title="Mapa de Vila Velha ES PRIV LOUNGE"
               src="https://www.google.com/maps?q=Vila+Velha,+ES&t=&z=13&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -131,9 +119,9 @@ export default function LocationSection({ onOpenModal }) {
               <div className="leading-tight">
                 <p className="text-xs font-bold text-white tracking-wide flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-[#E5C27A]" />
-                  PRIV LOUNGE • Vila Velha - ES
+                  PRIV LOUNGE Vila Velha ES
                 </p>
-                <p className="text-[11px] text-[#FF66B2]">Inauguração em breve…</p>
+                <p className="text-[11px] text-[#FF66B2]">Inauguração em breve</p>
               </div>
             </div>
           </div>

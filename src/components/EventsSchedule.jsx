@@ -20,10 +20,10 @@ export default function EventsSchedule({ onOpenModal }) {
             Agenda Oficial
           </div>
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
-            Line-up, <span className="text-[#FF1E8E] neon-text">DJs &amp; Shows</span>
+            Lineup <span className="text-[#FF1E8E] neon-text">DJs e Shows</span>
           </h2>
           <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-            Curadoria sonora de alto nível todas as semanas. Garanta seu acesso antecipado ou coloque seu nome na Lista VIP.
+            Curadoria sonora de alto nível todas as semanas, garanta seu acesso antecipado ou coloque seu nome na Lista VIP
           </p>
         </div>
 
@@ -81,8 +81,8 @@ export default function EventsSchedule({ onOpenModal }) {
                     onClick={() =>
                       onOpenModal({
                         mode: isVip ? 'vip' : 'ticket',
-                        title: `${event.ctaLabel} — ${event.title}`,
-                        eventName: `${event.dayLabel} • ${event.title}`,
+                        title: `${event.ctaLabel} ${event.title}`,
+                        eventName: `${event.dayLabel} ${event.title}`,
                       })
                     }
                     className={`cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold tracking-wide ${

@@ -37,7 +37,7 @@ export default function GallerySection() {
               Galeria <span className="text-[#FF1E8E] neon-text">Exclusiva</span>
             </h2>
             <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-              Um gostinho do ambiente, do nosso bar 360° e da atmosfera única que aguarda você no PRIV LOUNGE.
+              Um gostinho do ambiente, do nosso bar 360 e da atmosfera única que aguarda você no PRIV LOUNGE
             </p>
           </div>
           <span className="text-xs uppercase tracking-[0.2em] text-[#E5C27A] font-semibold">

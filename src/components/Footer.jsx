@@ -5,8 +5,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#050505] py-6 px-5 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-        {/* Small Logo + Address & Hours */}
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+        {/* Small Logo + Address & Phone */}
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-center sm:text-left">
           <a href="#topo" className="flex items-center gap-2 shrink-0">
             <img
               src="/images/logo-priv.png"
@@ -18,9 +18,7 @@ export default function Footer() {
             </span>
             <span className="font-lounge text-[9px] text-[#FF66B2] uppercase">LOUNGE</span>
           </a>
-          <span className="hidden sm:inline text-white/15">•</span>
-          <span>{CONTACT_INFO.address}</span>
-          <span className="hidden sm:inline text-white/15">•</span>
+          <span>{CONTACT_INFO.address} {CONTACT_INFO.status}</span>
           <a
             href={CONTACT_INFO.whatsappUrl}
             target="_blank"
@@ -53,7 +51,7 @@ export default function Footer() {
               <MessageCircle className="w-4 h-4" />
             </a>
           </div>
-          <span className="text-zinc-500">© 2026 Priv Lounge</span>
+          <span className="text-zinc-500">2026 Priv Lounge</span>
         </div>
       </div>
     </footer>

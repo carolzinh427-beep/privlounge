@@ -5,10 +5,10 @@ export default function Hero({ onOpenModal }) {
   return (
     <section
       id="topo"
-      className="relative bg-[#050505] overflow-hidden pt-18"
+      className="relative bg-[#000000] overflow-hidden pt-20"
     >
       {/* ==================== DESKTOP HERO (VIDEO + EXACT TYPOGRAPHY POSITION) ==================== */}
-      <div className="hidden md:block relative w-full h-[calc(100vh-4.5rem)] max-h-[820px] min-h-[520px] bg-[#000000] overflow-hidden">
+      <div className="hidden md:block relative w-full h-[calc(100vh-5rem)] max-h-[820px] min-h-[520px] bg-[#000000] overflow-hidden">
         {/* 1080p Panther Video — object-contain so head/ears are NEVER cut off, plays once and stops */}
         <video
           src="/videos/hero-desktop.mp4"
@@ -20,14 +20,10 @@ export default function Hero({ onOpenModal }) {
           className="animate-hero-fade pointer-events-none absolute right-0 bottom-0 h-full w-auto max-w-full object-contain object-right-bottom select-none"
         />
 
-        {/* Seamless bottom & top fades into #050505 */}
+        {/* Seamless bottom fade into #050505 */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505] via-[#050505]/35 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#050505]/60 to-transparent"
         />
 
         {/* Exact Left-Side PRIV LOUNGE Block matching reference placement & fonts */}
@@ -51,8 +47,8 @@ export default function Hero({ onOpenModal }) {
             {/* Subtitle & Action Buttons cleanly centered below LOUNGE */}
             <div className="animate-hero-content mt-6 lg:mt-8 flex flex-col items-center gap-4">
               <p className="text-xs lg:text-sm text-zinc-300/90 max-w-sm leading-relaxed">
-                Sua noite começa aqui — drinks autorais e camarotes VIP em{' '}
-                <span className="text-[#E5C27A] font-medium">{CONTACT_INFO.city}</span>.
+                Sua noite começa aqui com drinks autorais e camarotes VIP em{' '}
+                <span className="text-[#E5C27A] font-medium">{CONTACT_INFO.city}</span>
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -84,7 +80,6 @@ export default function Hero({ onOpenModal }) {
       <div className="md:hidden relative w-full bg-[#000000] flex flex-col items-center text-center">
         {/* 9:16 Vertical Stage matching exact reference proportions */}
         <div className="relative w-full aspect-[9/16] max-h-[82svh] bg-[#000000] overflow-hidden">
-          {/* Vertical 9:16 Panther Video — object-contain so head/ears never clip, plays once and stops */}
           <video
             src="/videos/hero-mobile.mp4"
             autoPlay
@@ -113,24 +108,23 @@ export default function Hero({ onOpenModal }) {
             </h2>
           </div>
 
-          {/* Subtle bottom fade into #050505 */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"
           />
         </div>
 
-        {/* Clean tagline & CTA buttons right below the video — zero clutter over the panther */}
+        {/* Clean tagline & CTA buttons right below the video */}
         <div className="animate-hero-content relative z-10 w-full bg-[#050505] px-5 pt-4 pb-10 max-w-md mx-auto">
           <div className="inline-flex items-center gap-1.5 mb-2.5">
             <MapPin className="w-3.5 h-3.5 text-[#E5C27A]" />
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
-              {CONTACT_INFO.city} • {CONTACT_INFO.status}
+              {CONTACT_INFO.city} {CONTACT_INFO.status}
             </span>
           </div>
 
           <p className="text-sm text-zinc-200 leading-relaxed mb-5">
-            Sua noite começa aqui — drinks autorais e camarotes VIP.
+            Sua noite começa aqui com drinks autorais e camarotes VIP
           </p>
 
           <div className="flex flex-col gap-3">

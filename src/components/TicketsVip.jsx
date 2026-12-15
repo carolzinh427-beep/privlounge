@@ -25,10 +25,10 @@ export default function TicketsVip({ onOpenModal }) {
             Acesso Exclusivo
           </div>
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
-            Ingressos &amp; <span className="text-[#FF1E8E] neon-text">Camarotes</span>
+            Ingressos e <span className="text-[#FF1E8E] neon-text">Camarotes</span>
           </h2>
           <p className="text-zinc-400 mt-3 text-sm sm:text-base">
-            Evite filas garantindo seu ingresso antecipado ou reserve um camarote privativo com serviço de garrafa e concierge.
+            Evite filas garantindo seu ingresso antecipado ou reserve um camarote privativo com serviço de garrafa e concierge
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function TicketsVip({ onOpenModal }) {
                       <span className="font-lounge text-[10px] text-[#FF66B2]">LOUNGE</span>
                     </div>
                     <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-                      Digital VIP Pass • 2026
+                      Digital VIP Pass 2026
                     </span>
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export default function TicketsVip({ onOpenModal }) {
               {/* Ticket Footer / Barcode + CTA */}
               <div className="pt-5 border-t border-dashed border-white/15 space-y-5">
                 <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
-                  <span>PASS ID: PRV-2026-VIP</span>
+                  <span>PASS ID PRV 2026 VIP</span>
                   <span className="inline-flex items-center gap-1 text-emerald-400/90">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Confirmação Imediata
@@ -178,8 +178,8 @@ export default function TicketsVip({ onOpenModal }) {
                   onClick={() =>
                     onOpenModal({
                       mode: selectedTier.id === 'pista-vip' ? 'ticket' : 'camarote',
-                      title: `Reservar — ${selectedTier.name}`,
-                      tierName: `${selectedTier.name} (${selectedTier.price})`,
+                      title: `Reservar ${selectedTier.name}`,
+                      tierName: `${selectedTier.name} ${selectedTier.price}`,
                     })
                   }
                   className="neon-button cursor-pointer w-full py-4 px-6 rounded-full text-sm sm:text-base font-semibold text-white tracking-wide flex items-center justify-center gap-2.5"

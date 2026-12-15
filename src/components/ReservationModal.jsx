@@ -7,7 +7,7 @@ export default function ReservationModal({ modalState, onClose }) {
   const [phone, setPhone] = useState('')
   const [guests, setGuests] = useState('2')
   const [eventChoice, setEventChoice] = useState(
-    modalState?.eventName || `${UPCOMING_EVENTS[0].dayLabel} • ${UPCOMING_EVENTS[0].title}`,
+    modalState?.eventName || `${UPCOMING_EVENTS[0].dayLabel} ${UPCOMING_EVENTS[0].title}`,
   )
   const [submitted, setSubmitted] = useState(false)
 
@@ -15,7 +15,7 @@ export default function ReservationModal({ modalState, onClose }) {
     if (modalState) {
       setSubmitted(false)
       setEventChoice(
-        modalState.eventName || `${UPCOMING_EVENTS[0].dayLabel} • ${UPCOMING_EVENTS[0].title}`,
+        modalState.eventName || `${UPCOMING_EVENTS[0].dayLabel} ${UPCOMING_EVENTS[0].title}`,
       )
     }
   }, [modalState])
@@ -37,7 +37,7 @@ export default function ReservationModal({ modalState, onClose }) {
   }
 
   const whatsappMessage = encodeURIComponent(
-    `Olá PRIV LOUNGE! Quero confirmar: ${modalState.tierName || modalState.title} | Evento: ${eventChoice} | Nome: ${name || 'Convidado VIP'} | Pessoas: ${guests}`,
+    `Olá PRIV LOUNGE quero confirmar ${modalState.tierName || modalState.title} Evento ${eventChoice} Nome ${name || 'Convidado VIP'} Pessoas ${guests}`,
   )
   const whatsappDirectUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${whatsappMessage}`
 
@@ -109,7 +109,7 @@ export default function ReservationModal({ modalState, onClose }) {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="(27) 99501-9111"
+                    placeholder="27 99501 9111"
                     className="w-full px-4 py-3 rounded-xl bg-[#15151B] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#FF1E8E]"
                   />
                 </div>
@@ -122,7 +122,7 @@ export default function ReservationModal({ modalState, onClose }) {
                     onChange={(e) => setGuests(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-[#15151B] border border-white/10 text-sm text-white focus:outline-none focus:border-[#FF1E8E]"
                   >
-                    {['1', '2', '4', '6', '8', '10+'].map((n) => (
+                    {['1', '2', '4', '6', '8', '10'].map((n) => (
                       <option key={n} value={n}>
                         {n} {n === '1' ? 'pessoa' : 'pessoas'}
                       </option>
@@ -133,7 +133,7 @@ export default function ReservationModal({ modalState, onClose }) {
 
               <div>
                 <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                  Noite / Evento
+                  Noite ou Evento
                 </label>
                 <select
                   value={eventChoice}
@@ -141,7 +141,7 @@ export default function ReservationModal({ modalState, onClose }) {
                   className="w-full px-4 py-3 rounded-xl bg-[#15151B] border border-white/10 text-sm text-white focus:outline-none focus:border-[#FF1E8E]"
                 >
                   {UPCOMING_EVENTS.map((ev) => {
-                    const label = `${ev.dayLabel} • ${ev.title}`
+                    const label = `${ev.dayLabel} ${ev.title}`
                     return (
                       <option key={ev.id} value={label}>
                         {label}
@@ -155,7 +155,7 @@ export default function ReservationModal({ modalState, onClose }) {
                 type="submit"
                 className="neon-button cursor-pointer w-full py-3.5 rounded-full text-sm font-semibold text-white tracking-wide mt-2"
               >
-                Confirmar Pré-Reserva VIP
+                Confirmar Pré Reserva VIP
               </button>
             </form>
           </>
@@ -165,12 +165,12 @@ export default function ReservationModal({ modalState, onClose }) {
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <h3 className="font-display text-2xl text-white tracking-wider uppercase">
-              Pré-Reserva Registrada!
+              Pré Reserva Registrada
             </h3>
             <p className="text-sm text-zinc-300 leading-relaxed">
-              Obrigado, <strong className="text-white">{name}</strong>! Recebemos sua solicitação para{' '}
-              <span className="text-[#FF66B2]">{eventChoice}</span> ({guests}{' '}
-              {guests === '1' ? 'pessoa' : 'pessoas'}).
+              Obrigado <strong className="text-white">{name}</strong> recebemos sua solicitação para{' '}
+              <span className="text-[#FF66B2]">{eventChoice}</span> para {guests}{' '}
+              {guests === '1' ? 'pessoa' : 'pessoas'}
             </p>
             <a
               href={whatsappDirectUrl}

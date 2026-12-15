@@ -58,7 +58,7 @@ export default function MenuHighlights() {
               Os Mais <span className="text-[#FF1E8E] neon-text">Pedidos</span>
             </h2>
             <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-              Coquetelaria autoral preparada na hora e petiscos contemporâneos pensados para acompanhar a noite.
+              Coquetelaria autoral preparada na hora e petiscos contemporâneos pensados para acompanhar a noite
             </p>
           </div>
 
@@ -69,7 +69,7 @@ export default function MenuHighlights() {
             className="inline-flex p-1 rounded-full bg-[#0F0F12] border border-white/10 self-start md:self-auto"
           >
             {[
-              { id: 'all', label: 'Todos (6)' },
+              { id: 'all', label: 'Todos' },
               { id: 'drinks', label: 'Top 3 Drinks' },
               { id: 'petiscos', label: 'Top 3 Petiscos' },
             ].map((tab) => {
@@ -148,7 +148,7 @@ export default function MenuHighlights() {
             rel="noopener noreferrer"
             className="neon-button inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 rounded-full text-sm sm:text-base font-semibold text-white tracking-wide w-full sm:w-auto"
           >
-            <span>Acessar Cardápio Completo (Drinks &amp; Petiscos)</span>
+            <span>Acessar Cardápio Completo de Drinks e Petiscos</span>
             <ExternalLink className="w-4 h-4 shrink-0" />
           </a>
         </div>
