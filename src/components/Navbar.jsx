@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, ExternalLink, Ticket } from 'lucide-react'
+import { Menu, X, Ticket } from 'lucide-react'
 import { MENU_URL } from '../data/loungeData'
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, onOpenMenu }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -73,12 +73,13 @@ export default function Navbar({ onOpenModal }) {
           </a>
           <a
             href={MENU_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-[#FF66B2] transition-colors"
+            onClick={(e) => {
+              e.preventDefault()
+              onOpenMenu()
+            }}
+            className="text-sm font-medium text-zinc-300 hover:text-[#FF66B2] transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-[#FF1E8E] hover:after:w-full after:transition-all"
           >
             Cardápio
-            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
           </a>
 
           <button
@@ -144,13 +145,14 @@ export default function Navbar({ onOpenModal }) {
           </a>
           <a
             href={MENU_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMobile}
-            className="flex items-center justify-between py-1.5 text-base font-medium text-zinc-200 hover:text-[#FF66B2] transition-colors"
+            onClick={(e) => {
+              e.preventDefault()
+              closeMobile()
+              onOpenMenu()
+            }}
+            className="block py-1.5 text-base font-medium text-zinc-200 hover:text-[#FF66B2] transition-colors"
           >
-            <span>Cardápio Completo</span>
-            <ExternalLink className="w-4 h-4 text-[#FF66B2]" />
+            Cardápio Completo
           </a>
           <button
             type="button"

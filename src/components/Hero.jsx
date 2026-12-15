@@ -1,7 +1,11 @@
-import { Ticket, ExternalLink, MapPin } from 'lucide-react'
+import { Ticket, ArrowRight, MapPin } from 'lucide-react'
 import { MENU_URL, CONTACT_INFO } from '../data/loungeData'
 
-export default function Hero({ onOpenModal }) {
+export default function Hero({ onOpenModal, onOpenMenu }) {
+  const handleMenuClick = (e) => {
+    e.preventDefault()
+    onOpenMenu()
+  }
   return (
     <section
       id="topo"
@@ -63,12 +67,11 @@ export default function Hero({ onOpenModal }) {
 
                 <a
                   href={MENU_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={handleMenuClick}
                   className="neon-outline-button inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs lg:text-sm font-semibold text-white tracking-wide"
                 >
                   Ver Cardápio Completo
-                  <ExternalLink className="w-4 h-4 text-[#FF66B2]" />
+                  <ArrowRight className="w-4 h-4 text-[#FF66B2]" />
                 </a>
               </div>
             </div>
@@ -139,12 +142,11 @@ export default function Hero({ onOpenModal }) {
 
             <a
               href={MENU_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={handleMenuClick}
               className="neon-outline-button w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
             >
               Ver Cardápio Completo
-              <ExternalLink className="w-4 h-4 text-[#FF66B2]" />
+              <ArrowRight className="w-4 h-4 text-[#FF66B2]" />
             </a>
           </div>
         </div>
