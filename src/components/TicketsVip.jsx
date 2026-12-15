@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Crown, Check, Sparkles, Ticket, ShieldCheck, ArrowRight } from 'lucide-react'
+import { Crown, Check, Sparkles, Ticket, ShieldCheck, ShoppingBag } from 'lucide-react'
 import { TICKET_TIERS } from '../data/loungeData'
 
-export default function TicketsVip({ onOpenModal }) {
+export default function TicketsVip({ onAddToCart, onOpenCart }) {
   const [selectedTierId, setSelectedTierId] = useState(TICKET_TIERS[1].id)
   const selectedTier = TICKET_TIERS.find((t) => t.id === selectedTierId) || TICKET_TIERS[0]
 
@@ -175,21 +175,26 @@ export default function TicketsVip({ onOpenModal }) {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenModal({
-                      mode: selectedTier.id === 'pista-vip' ? 'ticket' : 'camarote',
-                      title: `Reservar ${selectedTier.name}`,
-                      tierName: `${selectedTier.name} ${selectedTier.price}`,
+                  onClick={() => {
+                    const numericPrice = Number(selectedTier.price.replace(/[^\d]/g, '')) || 90
+                    onAddToCart({
+                      id: `home-${selectedTier.id}`,
+                      name: selectedTier.name,
+                      lotLabel: selectedTier.badge,
+                      priceValue: numericPrice,
+                      eventTitle: 'PRIV LOUNGE',
+                      eventDay: 'PRÓXIMA NOITE',
                     })
-                  }
+                    onOpenCart()
+                  }}
                   className="neon-button cursor-pointer w-full py-4 px-6 rounded-full text-sm sm:text-base font-semibold text-white tracking-wide flex items-center justify-center gap-2.5"
                 >
+                  <ShoppingBag className="w-4 h-4" />
                   <span>
                     {selectedTier.id === 'pista-vip'
-                      ? 'Garantir Ingresso Agora'
-                      : 'Reservar Camarote Privativo'}
+                      ? 'Adicionar Ingresso ao Carrinho'
+                      : 'Adicionar Camarote ao Carrinho'}
                   </span>
-                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>

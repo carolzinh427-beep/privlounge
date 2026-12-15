@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Ticket } from 'lucide-react'
+import { Menu, X, Ticket, ShoppingBag } from 'lucide-react'
 import { MENU_URL } from '../data/loungeData'
 
-export default function Navbar({ onOpenModal, onOpenMenu }) {
+export default function Navbar({ onOpenModal, onOpenMenu, cartCount = 0, onOpenCart }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -84,6 +84,20 @@ export default function Navbar({ onOpenModal, onOpenMenu }) {
 
           <button
             type="button"
+            onClick={onOpenCart}
+            aria-label="Abrir carrinho"
+            className="cursor-pointer relative p-2.5 rounded-full bg-white/5 border border-white/12 text-zinc-200 hover:border-[#FF1E8E] hover:text-[#FF66B2] transition-colors"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            {cartCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF1E8E] text-[10px] font-bold text-white flex items-center justify-center shadow-[0_0_12px_#FF1E8E]">
+                {cartCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={() => onOpenModal({ mode: 'ticket', title: 'Garantir Ingresso VIP' })}
             className="neon-button cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white tracking-wide"
           >
@@ -94,6 +108,19 @@ export default function Navbar({ onOpenModal, onOpenMenu }) {
 
         {/* Mobile Menu Button */}
         <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-label="Abrir carrinho"
+            className="cursor-pointer relative p-2 rounded-full bg-white/5 border border-white/12 text-zinc-200 hover:border-[#FF1E8E]"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            {cartCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#FF1E8E] text-[9px] font-bold text-white flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             onClick={() => onOpenModal({ mode: 'ticket', title: 'Garantir Ingresso VIP' })}

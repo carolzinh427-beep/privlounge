@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import SectionDivider from './components/SectionDivider'
@@ -10,56 +10,157 @@ import LocationSection from './components/LocationSection'
 import Footer from './components/Footer'
 import ReservationModal from './components/ReservationModal'
 import CardapioPage from './components/CardapioPage'
+import EventDetailPage from './components/EventDetailPage'
+import CartDrawer from './components/CartDrawer'
+import { UPCOMING_EVENTS } from './data/loungeData'
 
-function isMenuPath() {
-  return window.location.pathname.replace(/\/+$/, '') === '/cardapio'
+function parseRoute() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path === '/cardapio') {
+    return { page: 'cardapio', slug: null }
+  }
+  if (path.startsWith('/evento/')) {
+    const slug = decodeURIComponent(path.slice('/evento/'.length))
+    return { page: 'evento', slug }
+  }
+  return { page: 'home', slug: null }
+}
+
+function loadInitialCart() {
+  try {
+    const raw = window.localStorage.getItem('priv_lounge_cart')
+    return raw ? JSON.parse(raw) : []
+  } catch {
+    return []
+  }
 }
 
 export default function App() {
   const [modalState, setModalState] = useState(null)
-  const [showCardapio, setShowCardapio] = useState(isMenuPath)
+  const [route, setRoute] = useState(parseRoute)
+  const [cartItems, setCartItems] = useState(loadInitialCart)
+  const [cartOpen, setCartOpen] = useState(false)
+  const savedHomeScrollRef = useRef(0)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('priv_lounge_cart', JSON.stringify(cartItems))
+    } catch {
+      // ignore storage errors
+    }
+  }, [cartItems])
 
   useEffect(() => {
     const onPopState = () => {
-      setShowCardapio(isMenuPath())
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      const next = parseRoute()
+      setRoute(next)
+      if (next.page === 'home') {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: savedHomeScrollRef.current, behavior: 'instant' })
+        })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
   const openMenu = () => {
-    if (!isMenuPath()) {
-      window.history.pushState({}, '', '/cardapio')
+    if (route.page === 'home') {
+      savedHomeScrollRef.current = window.scrollY
     }
-    setShowCardapio(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.history.pushState({}, '', '/cardapio')
+    setRoute({ page: 'cardapio', slug: null })
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const openEvent = (slug) => {
+    if (route.page === 'home') {
+      savedHomeScrollRef.current = window.scrollY
+    }
+    window.history.pushState({}, '', `/evento/${slug}`)
+    setRoute({ page: 'evento', slug })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   const backHome = () => {
-    if (isMenuPath()) {
-      window.history.pushState({}, '', '/')
-    }
-    setShowCardapio(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.history.pushState({}, '', '/')
+    setRoute({ page: 'home', slug: null })
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: savedHomeScrollRef.current, behavior: 'instant' })
+    })
   }
+
+  const addToCart = (newItem) => {
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.id === newItem.id)
+      if (existing) {
+        return prev.map((item) =>
+          item.id === newItem.id ? { ...item, qty: item.qty + 1 } : item,
+        )
+      }
+      return [...prev, { ...newItem, qty: 1 }]
+    })
+  }
+
+  const updateQty = (id, qty) => {
+    if (qty <= 0) {
+      setCartItems((prev) => prev.filter((item) => item.id !== id))
+      return
+    }
+    setCartItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, qty } : item)),
+    )
+  }
+
+  const removeItem = (id) => {
+    setCartItems((prev) => prev.filter((item) => item.id !== id))
+  }
+
+  const clearCart = () => setCartItems([])
+
+  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0)
+
+  const activeEvent =
+    route.page === 'evento'
+      ? UPCOMING_EVENTS.find((ev) => ev.slug === route.slug) || UPCOMING_EVENTS[0]
+      : null
 
   return (
     <div className="min-h-screen bg-[#050505] text-white flex flex-col">
-      {showCardapio ? (
+      {route.page === 'cardapio' ? (
         <CardapioPage onBackHome={backHome} onOpenModal={setModalState} />
+      ) : route.page === 'evento' && activeEvent ? (
+        <EventDetailPage
+          event={activeEvent}
+          onBackHome={backHome}
+          cartItems={cartItems}
+          cartCount={cartCount}
+          onAddToCart={addToCart}
+          onUpdateQty={updateQty}
+          onOpenCart={() => setCartOpen(true)}
+        />
       ) : (
         <>
-          <Navbar onOpenModal={setModalState} onOpenMenu={openMenu} />
+          <Navbar
+            onOpenModal={setModalState}
+            onOpenMenu={openMenu}
+            cartCount={cartCount}
+            onOpenCart={() => setCartOpen(true)}
+          />
 
           <main className="flex-1">
             <Hero onOpenModal={setModalState} onOpenMenu={openMenu} />
             <SectionDivider />
             <MenuHighlights onOpenMenu={openMenu} />
             <SectionDivider />
-            <EventsSchedule onOpenModal={setModalState} />
+            <EventsSchedule onSelectEvent={openEvent} />
             <SectionDivider />
-            <TicketsVip onOpenModal={setModalState} />
+            <TicketsVip
+              onAddToCart={addToCart}
+              onOpenCart={() => setCartOpen(true)}
+            />
             <SectionDivider />
             <GallerySection />
             <SectionDivider />
@@ -69,6 +170,15 @@ export default function App() {
           <Footer />
         </>
       )}
+
+      <CartDrawer
+        isOpen={cartOpen}
+        onClose={() => setCartOpen(false)}
+        items={cartItems}
+        onUpdateQty={updateQty}
+        onRemoveItem={removeItem}
+        onClearCart={clearCart}
+      />
 
       <ReservationModal
         modalState={modalState}
