@@ -5,7 +5,7 @@ export default function EventsSchedule({ onOpenModal }) {
   return (
     <section
       id="agenda"
-      className="relative py-20 sm:py-28 px-5 sm:px-8 border-t border-white/5 bg-[#08080B]/70"
+      className="relative py-20 sm:py-28 px-5 sm:px-8 bg-[#08080B]/70"
     >
       <div
         aria-hidden="true"

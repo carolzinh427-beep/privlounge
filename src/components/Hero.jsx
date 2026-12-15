@@ -1,5 +1,5 @@
-import { Ticket, ExternalLink, Sparkles, ChevronDown } from 'lucide-react'
-import { MENU_URL } from '../data/loungeData'
+import { Ticket, ExternalLink, Sparkles, MapPin } from 'lucide-react'
+import { MENU_URL, CONTACT_INFO } from '../data/loungeData'
 
 export default function Hero({ onOpenModal }) {
   return (
@@ -7,102 +7,99 @@ export default function Hero({ onOpenModal }) {
       id="topo"
       className="relative bg-[#050505] overflow-hidden pt-18"
     >
-      {/* Subtle ambient pink glow behind hero */}
+      {/* Subtle ambient glow behind hero — never clutters artwork */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 w-[540px] h-[540px] rounded-full bg-[#FF1E8E]/12 blur-[140px] animate-glow-pulse"
+        className="pointer-events-none absolute top-10 left-1/4 w-[480px] h-[480px] rounded-full bg-[#FF1E8E]/10 blur-[150px] animate-glow-pulse"
       />
 
       {/* Accessible H1 for SEO/semantics */}
-      <h1 className="sr-only">PRIV LOUNGE — Exclusividade, drinks autorais e a melhor vibe da noite</h1>
+      <h1 className="sr-only">
+        PRIV LOUNGE — Sua noite começa aqui. Exclusividade, drinks autorais e camarotes VIP em Vila Velha - ES.
+      </h1>
 
       {/* ==================== DESKTOP HERO ==================== */}
       <div className="hidden md:block relative max-w-[1440px] mx-auto">
-        <div className="relative min-h-[calc(100vh-4.5rem)] max-h-[860px] flex items-end">
-          {/* Desktop Horizontal Artwork: PRIV LOUNGE neon on left + 3D Panther mascot on right */}
-          <div className="absolute inset-0 flex items-center justify-center bg-[#050505]">
-            <img
-              src="/images/hero-desktop.jpg"
-              alt="PRIV LOUNGE — Mascote Pantera Rosa 3D com jaqueta de couro e óculos escuros"
-              className="w-full h-full object-cover object-center select-none"
-            />
-            {/* Seamless edge vignettes into #050505 */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/25 to-[#050505]/50" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-[#050505]/30" />
-          </div>
+        {/* Clean 16:9-proportioned Hero stage so PRIV LOUNGE + Mascot never clip or get covered */}
+        <div className="relative w-full aspect-[16/9] max-h-[84vh] min-h-[540px] bg-[#050505] overflow-hidden">
+          <img
+            src="/images/hero-desktop.jpg"
+            alt="PRIV LOUNGE — Mascote Pantera Rosa 3D com jaqueta de couro e óculos escuros"
+            className="animate-hero-fade w-full h-full object-contain object-center select-none"
+          />
 
-          {/* Left-aligned content anchored cleanly below the neon PRIV LOUNGE sign */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-8 pb-14 lg:pb-18 pt-24">
-            <div className="max-w-lg">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F0F12]/80 border border-[#E5C27A]/35 backdrop-blur-md mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-[#E5C27A]" />
-                <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
-                  VIP Nightlife • Jardins, SP
+          {/* Ultra-clean edge vignette only at the very bottom for seamless transition */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent" />
+        </div>
+
+        {/* Clean Action Bar directly below the artwork — zero pollution over the image */}
+        <div className="animate-hero-content relative z-10 max-w-7xl mx-auto px-8 -mt-10 pb-12">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-2xl bg-[#0A0A0E]/85 backdrop-blur-xl border border-white/10 px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF1E8E]/15 border border-[#FF1E8E]/40 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#FF66B2]">
+                  <Sparkles className="w-3 h-3 text-[#E5C27A]" />
+                  {CONTACT_INFO.brandTag}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#E5C27A]">
+                  <MapPin className="w-3.5 h-3.5" />
+                  {CONTACT_INFO.city} • {CONTACT_INFO.status}
                 </span>
               </div>
-
-              <p className="text-lg lg:text-xl text-zinc-200 font-normal leading-relaxed mb-7 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-                Exclusividade, drinks autorais e a melhor vibe da noite.
+              <p className="text-base lg:text-lg text-zinc-200 font-normal">
+                Sua noite começa aqui — exclusividade, drinks autorais e camarotes VIP.
               </p>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onOpenModal({ mode: 'ticket', title: 'Comprar Ingressos Antecipados' })}
-                  className="neon-button cursor-pointer inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
-                >
-                  <Ticket className="w-4 h-4" />
-                  Comprar Ingressos
-                </button>
+            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenModal({ mode: 'ticket', title: 'Comprar Ingressos Antecipados' })}
+                className="neon-button cursor-pointer inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
+              >
+                <Ticket className="w-4 h-4" />
+                Comprar Ingressos
+              </button>
 
-                <a
-                  href={MENU_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="neon-outline-button inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
-                >
-                  Ver Cardápio Completo
-                  <ExternalLink className="w-4 h-4 text-[#FF66B2]" />
-                </a>
-              </div>
+              <a
+                href={MENU_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neon-outline-button inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide"
+              >
+                Ver Cardápio Completo
+                <ExternalLink className="w-4 h-4 text-[#FF66B2]" />
+              </a>
             </div>
           </div>
-
-          {/* Scroll cue */}
-          <a
-            href="#destaques"
-            aria-label="Rolar para os destaques"
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 text-zinc-400 hover:text-[#FF66B2] transition-colors animate-bounce"
-          >
-            <ChevronDown className="w-6 h-6" />
-          </a>
         </div>
       </div>
 
       {/* ==================== MOBILE HERO ==================== */}
       <div className="md:hidden relative flex flex-col items-center">
-        {/* Vertical Artwork: PRIV LOUNGE neon at top + 3D Panther mascot below */}
-        <div className="relative w-full max-w-[440px] mx-auto">
+        {/* Vertical Artwork with cinematic fade-in */}
+        <div className="relative w-full max-w-[440px] mx-auto overflow-hidden">
           <img
             src="/images/hero-mobile.jpg"
             alt="PRIV LOUNGE — Mascote Pantera Rosa 3D"
-            className="w-full h-auto object-cover select-none"
+            className="animate-hero-fade w-full h-auto object-cover select-none"
           />
-          {/* Smooth fade into black at bottom */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050505] via-[#050505]/75 to-transparent" />
         </div>
 
         {/* Centered Mobile Tagline & Action Buttons */}
-        <div className="relative z-10 -mt-10 w-full px-5 pb-12 text-center max-w-md mx-auto">
+        <div className="animate-hero-content relative z-10 -mt-8 w-full px-5 pb-10 text-center max-w-md mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F0F12]/90 border border-[#E5C27A]/35 mb-3">
-            <Sparkles className="w-3 h-3 text-[#E5C27A]" />
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
-              VIP Nightlife Experience
+            <MapPin className="w-3 h-3 text-[#E5C27A]" />
+            <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#E5C27A]">
+              {CONTACT_INFO.city} • {CONTACT_INFO.status}
             </span>
           </div>
 
           <p className="text-base text-zinc-200 leading-relaxed mb-6">
-            Exclusividade, drinks autorais e a melhor vibe da noite.
+            Sua noite começa aqui — exclusividade, drinks autorais e camarotes VIP.
           </p>
 
           <div className="flex flex-col gap-3">

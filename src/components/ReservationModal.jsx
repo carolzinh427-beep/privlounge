@@ -109,7 +109,7 @@ export default function ReservationModal({ modalState, onClose }) {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="(11) 99999-9999"
+                    placeholder="(27) 99501-9111"
                     className="w-full px-4 py-3 rounded-xl bg-[#15151B] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#FF1E8E]"
                   />
                 </div>

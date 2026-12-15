@@ -122,3 +122,57 @@
 .animate-glow-pulse {
   animation: subtlePulse 4s ease-in-out infinite;
 }
+
+@keyframes heroFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+    filter: brightness(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes heroContentFade {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dividerBeam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300%);
+    opacity: 0;
+  }
+}
+
+.animate-hero-fade {
+  animation: heroFadeIn 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-content {
+  opacity: 0;
+  animation: heroContentFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+.animate-divider-beam {
+  animation: dividerBeam 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

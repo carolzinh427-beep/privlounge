@@ -6,8 +6,13 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-[#050505] py-6 px-5 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
         {/* Small Logo + Address & Hours */}
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-center sm:text-left">
-          <a href="#topo" className="flex items-baseline gap-1.5 shrink-0">
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+          <a href="#topo" className="flex items-center gap-2 shrink-0">
+            <img
+              src="/images/logo-priv.png"
+              alt="Logo Priv Lounge"
+              className="w-7 h-7 rounded-full object-cover ring-1 ring-[#FF1E8E]/40"
+            />
             <span className="font-display text-lg tracking-wider text-white neon-text">
               PRIV
             </span>
@@ -16,7 +21,14 @@ export default function Footer() {
           <span className="hidden sm:inline text-white/15">•</span>
           <span>{CONTACT_INFO.address}</span>
           <span className="hidden sm:inline text-white/15">•</span>
-          <span className="text-zinc-300">{CONTACT_INFO.hours}</span>
+          <a
+            href={CONTACT_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-300 hover:text-[#FF66B2] transition-colors"
+          >
+            {CONTACT_INFO.phoneDisplay}
+          </a>
         </div>
 
         {/* Social Icons + Copyright */}

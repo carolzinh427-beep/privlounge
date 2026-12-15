@@ -2,11 +2,16 @@
 export const MENU_URL = 'https://cardapio.privlounge.com.br'
 
 export const CONTACT_INFO = {
-  address: 'Av. Europa, 842 — Jardins, São Paulo',
+  brandTag: 'PRIV CLUB',
+  city: 'Vila Velha - ES',
+  status: 'Em breve …',
+  address: 'Vila Velha - ES • Em breve …',
   hours: 'Qui a Dom • 21h às 05h',
+  phoneDisplay: '(27) 99501-9111',
+  whatsappNumber: '5527995019111',
   instagram: 'https://instagram.com/privlounge',
-  whatsappNumber: '5511999990000',
-  whatsappUrl: 'https://wa.me/5511999990000?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20ingressos%20e%20camarotes%20no%20PRIV%20LOUNGE.',
+  whatsappUrl:
+    'https://wa.me/5527995019111?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20ingressos%20e%20camarotes%20no%20PRIV%20LOUNGE%20(Vila%20Velha%20-%20ES).',
 }
 
 export const TOP_DRINKS = [
@@ -156,5 +161,29 @@ export const TICKET_TIERS = [
       'Combo premium + 2 garrafas de champagne',
       'Concierge dedicado e manobrista cortesia',
     ],
+  },
+]
+
+export const GALLERY_ITEMS = [
+  {
+    id: 'bar-360',
+    title: 'Bar Central 360°',
+    subtitle: 'Coquetelaria autoral em cenário de alto luxo',
+    tag: 'PRIV CLUB',
+    image: '/images/gallery-circular-bar.png',
+  },
+  {
+    id: 'salao-principal',
+    title: 'Main Floor & Mezanino',
+    subtitle: 'Iluminação neon exclusiva e camarotes elevados',
+    tag: 'EXPERIÊNCIA VIP',
+    image: '/images/gallery-lounge-mascot.png',
+  },
+  {
+    id: 'balcao-neon',
+    title: 'Signature Bar & Drinks',
+    subtitle: 'Sua noite começa aqui com drinks feitos na hora',
+    tag: 'DRINKS AUTORAIS',
+    image: '/images/gallery-bar-mascot.png',
   },
 ]

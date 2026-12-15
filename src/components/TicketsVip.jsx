@@ -9,7 +9,7 @@ export default function TicketsVip({ onOpenModal }) {
   return (
     <section
       id="ingressos"
-      className="relative py-20 sm:py-28 px-5 sm:px-8 border-t border-white/5 overflow-hidden"
+      className="relative py-20 sm:py-28 px-5 sm:px-8 overflow-hidden"
     >
       {/* Ambient glows */}
       <div
