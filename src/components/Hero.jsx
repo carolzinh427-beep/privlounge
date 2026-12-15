@@ -5,12 +5,16 @@ export default function Hero({ onOpenModal }) {
   return (
     <section
       id="topo"
-      className="relative bg-[#050505] overflow-hidden pt-18"
+      className="relative bg-transparent overflow-hidden pt-20"
     >
-      {/* Subtle ambient glow behind hero — never clutters artwork */}
+      {/* Soft ambient neon atmosphere floating behind the transparent PNG */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-1/4 w-[480px] h-[480px] rounded-full bg-[#FF1E8E]/10 blur-[150px] animate-glow-pulse"
+        className="pointer-events-none absolute top-1/4 left-1/4 w-[520px] h-[520px] rounded-full bg-[#FF1E8E]/12 blur-[160px] animate-glow-pulse"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 right-1/5 w-[400px] h-[400px] rounded-full bg-[#FF66B2]/8 blur-[150px]"
       />
 
       {/* Accessible H1 for SEO/semantics */}
@@ -19,30 +23,26 @@ export default function Hero({ onOpenModal }) {
       </h1>
 
       {/* ==================== DESKTOP HERO ==================== */}
-      <div className="hidden md:block relative max-w-[1440px] mx-auto">
-        {/* Clean 16:9-proportioned Hero stage so PRIV LOUNGE + Mascot never clip or get covered */}
-        <div className="relative w-full aspect-[16/9] max-h-[84vh] min-h-[540px] bg-[#050505] overflow-hidden">
+      <div className="hidden md:block relative z-10 max-w-[1400px] mx-auto px-6">
+        {/* Transparent PNG Hero — no black box, pure fade-in */}
+        <div className="relative w-full aspect-[16/9] max-h-[80vh] min-h-[480px] bg-transparent flex items-center justify-center">
           <img
-            src="/images/hero-desktop.jpg"
+            src="/images/hero-desktop.png"
             alt="PRIV LOUNGE — Mascote Pantera Rosa 3D com jaqueta de couro e óculos escuros"
-            className="animate-hero-fade w-full h-full object-contain object-center select-none"
+            className="animate-hero-fade w-full h-full object-contain object-center select-none drop-shadow-[0_0_35px_rgba(255,30,142,0.18)]"
           />
-
-          {/* Ultra-clean edge vignette only at the very bottom for seamless transition */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent" />
         </div>
 
-        {/* Clean Action Bar directly below the artwork — zero pollution over the image */}
-        <div className="animate-hero-content relative z-10 max-w-7xl mx-auto px-8 -mt-10 pb-12">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-2xl bg-[#0A0A0E]/85 backdrop-blur-xl border border-white/10 px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF1E8E]/15 border border-[#FF1E8E]/40 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#FF66B2]">
-                  <Sparkles className="w-3 h-3 text-[#E5C27A]" />
+        {/* Clean floating text & CTA buttons — no card background */}
+        <div className="animate-hero-content relative z-10 max-w-6xl mx-auto px-2 -mt-6 pb-12">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#FF66B2]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#E5C27A]" />
                   {CONTACT_INFO.brandTag}
                 </span>
+                <span className="text-white/25">•</span>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-[#E5C27A]">
                   <MapPin className="w-3.5 h-3.5" />
                   {CONTACT_INFO.city} • {CONTACT_INFO.status}
@@ -78,22 +78,21 @@ export default function Hero({ onOpenModal }) {
       </div>
 
       {/* ==================== MOBILE HERO ==================== */}
-      <div className="md:hidden relative flex flex-col items-center">
-        {/* Vertical Artwork with cinematic fade-in */}
-        <div className="relative w-full max-w-[440px] mx-auto overflow-hidden">
+      <div className="md:hidden relative z-10 flex flex-col items-center">
+        {/* Transparent Vertical PNG with fade-in */}
+        <div className="relative w-full max-w-[440px] mx-auto bg-transparent">
           <img
-            src="/images/hero-mobile.jpg"
+            src="/images/hero-mobile.png"
             alt="PRIV LOUNGE — Mascote Pantera Rosa 3D"
-            className="animate-hero-fade w-full h-auto object-cover select-none"
+            className="animate-hero-fade w-full h-auto object-contain select-none drop-shadow-[0_0_28px_rgba(255,30,142,0.18)]"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050505] via-[#050505]/75 to-transparent" />
         </div>
 
-        {/* Centered Mobile Tagline & Action Buttons */}
-        <div className="animate-hero-content relative z-10 -mt-8 w-full px-5 pb-10 text-center max-w-md mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F0F12]/90 border border-[#E5C27A]/35 mb-3">
-            <MapPin className="w-3 h-3 text-[#E5C27A]" />
-            <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#E5C27A]">
+        {/* Centered Mobile Tagline & Action Buttons — no box background */}
+        <div className="animate-hero-content relative z-10 -mt-6 w-full px-5 pb-10 text-center max-w-md mx-auto">
+          <div className="inline-flex items-center gap-1.5 mb-2.5">
+            <MapPin className="w-3.5 h-3.5 text-[#E5C27A]" />
+            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
               {CONTACT_INFO.city} • {CONTACT_INFO.status}
             </span>
           </div>
