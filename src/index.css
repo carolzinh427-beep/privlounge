@@ -171,17 +171,61 @@
 
 @keyframes dividerBeam {
   0% {
-    transform: translateX(-100%);
+    transform: translateX(-120%);
     opacity: 0;
   }
-  20% {
+  18% {
     opacity: 1;
   }
-  80% {
+  82% {
     opacity: 1;
   }
   100% {
-    transform: translateX(300%);
+    transform: translateX(320%);
+    opacity: 0;
+  }
+}
+
+@keyframes dividerBeamReverse {
+  0% {
+    transform: translateX(320%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+}
+
+@keyframes dividerCorePulse {
+  0%, 100% {
+    transform: rotate(45deg) scale(1);
+    box-shadow:
+      0 0 10px rgba(255, 30, 142, 0.9),
+      0 0 24px rgba(255, 30, 142, 0.55);
+  }
+  50% {
+    transform: rotate(45deg) scale(1.22);
+    box-shadow:
+      0 0 16px rgba(255, 102, 178, 1),
+      0 0 36px rgba(255, 30, 142, 0.8),
+      0 0 56px rgba(229, 194, 122, 0.35);
+  }
+}
+
+@keyframes dividerRingExpand {
+  0% {
+    transform: rotate(45deg) scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: rotate(45deg) scale(2.3);
     opacity: 0;
   }
 }
@@ -196,5 +240,17 @@
 }
 
 .animate-divider-beam {
-  animation: dividerBeam 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: dividerBeam 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-divider-beam-reverse {
+  animation: dividerBeamReverse 6.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-divider-core {
+  animation: dividerCorePulse 3.2s ease-in-out infinite;
+}
+
+.animate-divider-ring {
+  animation: dividerRingExpand 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
