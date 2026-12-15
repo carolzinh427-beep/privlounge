@@ -80,57 +80,60 @@ export default function Hero({ onOpenModal }) {
         </div>
       </div>
 
-      {/* ==================== MOBILE HERO (VERTICAL VIDEO) ==================== */}
-      <div className="md:hidden relative w-full min-h-[calc(100svh-4.5rem)] bg-[#000000] overflow-hidden flex flex-col justify-between text-center">
-        {/* Full-bleed vertical 9:16 Panther Video — object-contain so head is never cropped, plays once and stops */}
-        <video
-          src="/videos/hero-mobile.mp4"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE"
-          className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-contain object-bottom select-none"
-        />
+      {/* ==================== MOBILE HERO (VERTICAL VIDEO + EXACT TEXT PLACEMENT) ==================== */}
+      <div className="md:hidden relative w-full bg-[#000000] flex flex-col items-center text-center">
+        {/* 9:16 Vertical Stage matching exact reference proportions */}
+        <div className="relative w-full aspect-[9/16] max-h-[82svh] bg-[#000000] overflow-hidden">
+          {/* Vertical 9:16 Panther Video — object-contain so head/ears never clip, plays once and stops */}
+          <video
+            src="/videos/hero-mobile.mp4"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE"
+            className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-contain object-bottom select-none"
+          />
 
-        {/* Subtle bottom fade into #050505 so the bottom buttons read cleanly without covering the face */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#050505] via-[#050505]/75 to-transparent"
-        />
+          {/* Exact PRIV LOUNGE neon typography anchored in the black space right above the panther */}
+          <div className="relative z-10 w-full pt-[7%] px-4 flex flex-col items-center">
+            <h2 aria-hidden="true" className="animate-hero-fade select-none flex flex-col items-center">
+              <span
+                className="block font-display leading-[0.84] tracking-[0.015em] neon-hero-title uppercase"
+                style={{ fontSize: 'clamp(104px, 33vw, 170px)' }}
+              >
+                PRIV
+              </span>
+              <span
+                className="block font-lounge-slab font-bold leading-none tracking-[0.06em] neon-lounge-outline uppercase mt-2.5"
+                style={{ fontSize: 'clamp(28px, 8.8vw, 44px)' }}
+              >
+                LOUNGE
+              </span>
+            </h2>
+          </div>
 
-        {/* Top: Exact PRIV LOUNGE neon typography sitting in the pure black upper space above the panther */}
-        <div className="relative z-10 pt-8 px-5 flex flex-col items-center">
-          <div className="animate-hero-content inline-flex items-center gap-1.5 mb-2">
+          {/* Subtle bottom fade into #050505 */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"
+          />
+        </div>
+
+        {/* Clean tagline & CTA buttons right below the video — zero clutter over the panther */}
+        <div className="animate-hero-content relative z-10 w-full bg-[#050505] px-5 pt-4 pb-10 max-w-md mx-auto">
+          <div className="inline-flex items-center gap-1.5 mb-2.5">
             <MapPin className="w-3.5 h-3.5 text-[#E5C27A]" />
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C27A]">
               {CONTACT_INFO.city} • {CONTACT_INFO.status}
             </span>
           </div>
 
-          <h2 aria-hidden="true" className="animate-hero-fade select-none flex flex-col items-center">
-            <span
-              className="block font-display leading-[0.86] tracking-[0.015em] neon-hero-title uppercase"
-              style={{ fontSize: 'clamp(84px, 26vw, 128px)' }}
-            >
-              PRIV
-            </span>
-            <span
-              className="block font-lounge-slab font-bold leading-none tracking-[0.06em] neon-lounge-outline uppercase mt-2"
-              style={{ fontSize: 'clamp(24px, 7.2vw, 36px)' }}
-            >
-              LOUNGE
-            </span>
-          </h2>
-        </div>
-
-        {/* Bottom: Clean tagline & CTA buttons anchored below the panther */}
-        <div className="animate-hero-content relative z-10 px-5 pb-8 pt-36 max-w-md w-full mx-auto">
-          <p className="text-sm text-zinc-200 leading-relaxed mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <p className="text-sm text-zinc-200 leading-relaxed mb-5">
             Sua noite começa aqui — drinks autorais e camarotes VIP.
           </p>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-3">
             <button
               type="button"
               onClick={() => onOpenModal({ mode: 'ticket', title: 'Comprar Ingressos Antecipados' })}
