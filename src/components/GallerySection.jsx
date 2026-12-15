@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Camera, Maximize2, X } from 'lucide-react'
+import { Camera, X } from 'lucide-react'
 import { GALLERY_ITEMS } from '../data/loungeData'
 
 export default function GallerySection() {
@@ -77,22 +77,17 @@ export default function GallerySection() {
 
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8 sm:mb-10">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FF66B2] mb-2">
-              <Camera className="w-3.5 h-3.5 text-[#E5C27A]" />
-              Por Dentro do Priv Club
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl text-white tracking-wider uppercase">
-              Galeria <span className="text-[#FF1E8E] neon-text">Exclusiva</span>
-            </h2>
+        <div className="mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FF66B2] mb-2">
+            <Camera className="w-3.5 h-3.5 text-[#E5C27A]" />
+            Por Dentro do Priv Club
           </div>
-          <span className="text-xs uppercase tracking-[0.2em] text-[#E5C27A] font-semibold">
-            Clique nas fotos para ampliar
-          </span>
+          <h2 className="font-display text-3xl sm:text-5xl text-white tracking-wider uppercase">
+            Galeria <span className="text-[#FF1E8E] neon-text">Exclusiva</span>
+          </h2>
         </div>
 
-        {/* ==================== MOBILE: 1 FOTO POR VEZ, AUTO 2S E SCROLLÁVEL ==================== */}
+        {/* ==================== MOBILE: 1 FOTO LIMPA POR VEZ, AUTO 2S E SCROLLÁVEL ==================== */}
         <div className="md:hidden">
           <div
             ref={mobileTrackRef}
@@ -106,7 +101,8 @@ export default function GallerySection() {
                 <button
                   type="button"
                   onClick={() => setLightboxItem(item)}
-                  className="glass-card cursor-pointer group relative w-full rounded-2xl overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-[#FF1E8E]"
+                  aria-label={`Ampliar foto ${item.title}`}
+                  className="glass-card cursor-pointer group relative w-full rounded-2xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#FF1E8E]"
                 >
                   <div className="relative h-[260px] overflow-hidden bg-[#0A0A0D]">
                     <img
@@ -115,21 +111,6 @@ export default function GallerySection() {
                       loading="lazy"
                       className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/25 to-transparent" />
-
-                    <div className="absolute top-3 inset-x-3 flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] bg-[#050505]/75 backdrop-blur-md border border-[#FF1E8E]/40 text-[#FF66B2]">
-                        {item.tag}
-                      </span>
-                      <span className="w-7 h-7 rounded-full bg-[#050505]/70 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80">
-                        <Maximize2 className="w-3 h-3" />
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-0 inset-x-0 p-4">
-                      <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                      <p className="text-xs text-zinc-300 mt-0.5">{item.subtitle}</p>
-                    </div>
                   </div>
                 </button>
               </div>
@@ -154,7 +135,7 @@ export default function GallerySection() {
           </div>
         </div>
 
-        {/* ==================== DESKTOP: FOTOS MENORES E SCROLLÁVEIS ==================== */}
+        {/* ==================== DESKTOP: FOTOS LIMPAS, MENORES E SCROLLÁVEIS ==================== */}
         <div
           className="hidden md:flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2"
           style={{ scrollbarWidth: 'none' }}
@@ -164,7 +145,8 @@ export default function GallerySection() {
               key={item.id}
               type="button"
               onClick={() => setLightboxItem(item)}
-              className="glass-card cursor-pointer group relative flex-1 min-w-[270px] snap-start rounded-2xl overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-[#FF1E8E]"
+              aria-label={`Ampliar foto ${item.title}`}
+              className="glass-card cursor-pointer group relative flex-1 min-w-[270px] snap-start rounded-2xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#FF1E8E]"
             >
               <div className="relative h-[250px] overflow-hidden bg-[#0A0A0D]">
                 <img
@@ -173,32 +155,13 @@ export default function GallerySection() {
                   loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/25 to-transparent" />
-
-                <div className="absolute top-3 inset-x-3 flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] bg-[#050505]/75 backdrop-blur-md border border-[#FF1E8E]/40 text-[#FF66B2]">
-                    {item.tag}
-                  </span>
-                  <span className="w-7 h-7 rounded-full bg-[#050505]/70 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 group-hover:text-[#FF66B2] group-hover:border-[#FF1E8E]/60 transition-colors">
-                    <Maximize2 className="w-3 h-3" />
-                  </span>
-                </div>
-
-                <div className="absolute bottom-0 inset-x-0 p-4">
-                  <h3 className="text-base font-semibold text-white group-hover:text-[#FF66B2] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-zinc-300 mt-0.5 leading-relaxed">
-                    {item.subtitle}
-                  </p>
-                </div>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (Clean Photo Only) */}
       {lightboxItem && (
         <div
           role="dialog"
@@ -218,17 +181,13 @@ export default function GallerySection() {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-2xl w-full flex flex-col items-center gap-4"
+            className="max-w-2xl w-full flex flex-col items-center"
           >
             <img
               src={lightboxItem.image}
               alt={lightboxItem.title}
-              className="max-h-[78vh] w-auto rounded-2xl border border-[#FF1E8E]/35 shadow-[0_0_60px_rgba(255,30,142,0.25)] object-contain"
+              className="max-h-[82vh] w-auto rounded-2xl border border-[#FF1E8E]/35 shadow-[0_0_60px_rgba(255,30,142,0.25)] object-contain"
             />
-            <div className="text-center">
-              <h3 className="text-lg font-semibold text-white">{lightboxItem.title}</h3>
-              <p className="text-sm text-zinc-400">{lightboxItem.subtitle}</p>
-            </div>
           </div>
         </div>
       )}
