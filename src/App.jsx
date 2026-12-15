@@ -4,8 +4,8 @@ import Hero from './components/Hero'
 import SectionDivider from './components/SectionDivider'
 import MenuHighlights from './components/MenuHighlights'
 import EventsSchedule from './components/EventsSchedule'
-import TicketsVip from './components/TicketsVip'
 import GallerySection from './components/GallerySection'
+import InstagramCta from './components/InstagramCta'
 import LocationSection from './components/LocationSection'
 import Footer from './components/Footer'
 import ReservationModal from './components/ReservationModal'
@@ -157,12 +157,9 @@ export default function App() {
             <SectionDivider />
             <EventsSchedule onSelectEvent={openEvent} />
             <SectionDivider />
-            <TicketsVip
-              onAddToCart={addToCart}
-              onOpenCart={() => setCartOpen(true)}
-            />
-            <SectionDivider />
             <GallerySection />
+            <SectionDivider />
+            <InstagramCta />
             <SectionDivider />
             <LocationSection onOpenModal={setModalState} />
           </main>

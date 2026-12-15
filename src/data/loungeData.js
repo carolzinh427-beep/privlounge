@@ -8,7 +8,7 @@ export const CONTACT_INFO = {
   hours: 'Qui a Dom 21h às 05h',
   phoneDisplay: '27 99501 9111',
   whatsappNumber: '5527995019111',
-  instagram: 'https://instagram.com/privlounge',
+  instagram: 'https://www.instagram.com/priv.lounge/',
   whatsappUrl:
     'https://wa.me/5527995019111?text=Ol%C3%A1%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20ingressos%20e%20camarotes%20no%20PRIV%20LOUNGE%20Vila%20Velha%20ES',
 }
