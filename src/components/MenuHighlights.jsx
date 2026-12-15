@@ -44,6 +44,12 @@ export default function MenuHighlights({ onOpenMenu }) {
 
   return (
     <section id="destaques" className="relative py-18 sm:py-26 px-4 sm:px-8">
+      {/* Subtle top shadow at start of section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+      />
+
       {/* Decorative subtle glow */}
       <div
         aria-hidden="true"

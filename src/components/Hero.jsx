@@ -24,10 +24,10 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
           className="animate-hero-fade pointer-events-none absolute right-0 bottom-0 h-full w-auto max-w-full object-contain object-right-bottom select-none"
         />
 
-        {/* Seamless bottom fade into #050505 */}
+        {/* Subtle bottom shadow at end of Desktop Hero */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505] via-[#050505]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-black/45 to-transparent"
         />
 
         {/* Left-Side PRIV LOUNGE Block positioned closer to the panther */}
@@ -110,9 +110,10 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
             </h2>
           </div>
 
+          {/* Subtle bottom shadow at end of Mobile Hero */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-black/45 to-transparent"
           />
         </div>
       </div>
