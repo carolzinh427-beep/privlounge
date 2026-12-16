@@ -14,11 +14,20 @@
     color: #ffffff;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    width: 100%;
   }
 
   body {
     background-color: #050505;
-    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    max-width: 100%;
   }
 }
 

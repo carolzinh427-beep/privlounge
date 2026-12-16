@@ -126,7 +126,7 @@ export default function EventDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col">
+    <div className="min-h-screen bg-[#050505] text-white flex flex-col overflow-x-clip">
       {/* Floating Header */}
       <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
         <div className="pointer-events-auto max-w-6xl mx-auto px-4 sm:px-6 h-15 sm:h-16 rounded-full bg-[#09090D]/90 backdrop-blur-2xl border border-[#FF1E8E]/30 shadow-[0_14px_40px_rgba(0,0,0,0.85),0_0_24px_rgba(255,30,142,0.14)] flex items-center justify-between gap-3">

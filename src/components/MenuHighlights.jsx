@@ -47,7 +47,7 @@ export default function MenuHighlights({
   }
 
   return (
-    <section id="destaques" className="relative py-14 sm:py-20 px-4 sm:px-8 bg-[#0C0C11]">
+    <section id="destaques" className="relative py-14 sm:py-20 px-4 sm:px-8 bg-[#0C0C11] overflow-hidden">
       {/* Decorative subtle glow */}
       <div
         aria-hidden="true"

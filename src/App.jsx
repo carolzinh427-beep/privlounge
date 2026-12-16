@@ -147,7 +147,7 @@ export default function App() {
       : null
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col">
+    <div className="min-h-screen w-full max-w-[100vw] bg-[#050505] text-white flex flex-col overflow-x-clip">
       {route.page === 'adm' ? (
         <AdminPage
           siteData={siteData}
