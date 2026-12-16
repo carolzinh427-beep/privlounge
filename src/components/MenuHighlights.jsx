@@ -1,4 +1,4 @@
-import { Wine, UtensilsCrossed, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { TOP_DRINKS, TOP_PETISCOS, MENU_URL } from '../data/loungeData'
 
 function MenuCard({ item }) {
@@ -62,29 +62,14 @@ export default function MenuHighlights({
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="mb-10 sm:mb-12">
+        <div className="mb-8 sm:mb-10">
           <h2 className="font-display text-4xl sm:text-5xl text-white tracking-wider uppercase">
             Os Mais <span className="text-[#FF1E8E] neon-text">Pedidos</span>
           </h2>
-          <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-            Coquetelaria autoral preparada na hora e petiscos contemporâneos pensados para acompanhar a noite
-          </p>
         </div>
 
         {/* Row 1: 2 Drinks Mais Pedidos em linha no mobile e desktop */}
-        <div className="mb-10 sm:mb-12">
-          <div className="flex items-center gap-3 mb-4 sm:mb-6">
-            <div className="w-9 h-9 rounded-xl bg-[#FF1E8E]/15 border border-[#FF1E8E]/35 flex items-center justify-center text-[#FF66B2]">
-              <Wine className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-base sm:text-xl font-semibold text-white">
-                Drinks Mais Pedidos
-              </h3>
-              <p className="text-xs text-zinc-500">Alquimia exclusiva do nosso bar</p>
-            </div>
-          </div>
-
+        <div className="mb-4 sm:mb-6">
           <div className="grid grid-cols-2 gap-3 sm:gap-6">
             {drinks.map((drink) => (
               <MenuCard key={drink.id} item={drink} />
@@ -92,20 +77,8 @@ export default function MenuHighlights({
           </div>
         </div>
 
-        {/* Row 2: 2 Petiscos em linha no mobile e desktop (Para Compartilhar com a Galera + Sucesso da Priv) */}
-        <div className="mb-12 sm:mb-14">
-          <div className="flex items-center gap-3 mb-4 sm:mb-6">
-            <div className="w-9 h-9 rounded-xl bg-[#E5C27A]/12 border border-[#E5C27A]/35 flex items-center justify-center text-[#E5C27A]">
-              <UtensilsCrossed className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-base sm:text-xl font-semibold text-white">
-                Petiscos em Destaque
-              </h3>
-              <p className="text-xs text-zinc-500">Para compartilhar com a galera e sucesso da Priv</p>
-            </div>
-          </div>
-
+        {/* Row 2: 2 Petiscos em linha no mobile e desktop */}
+        <div className="mb-10 sm:mb-12">
           <div className="grid grid-cols-2 gap-3 sm:gap-6">
             {petiscos.map((food) => (
               <MenuCard key={food.id} item={food} />
