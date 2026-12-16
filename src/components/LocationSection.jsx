@@ -5,7 +5,7 @@ export default function LocationSection({ onOpenModal, contact = CONTACT_INFO })
   return (
     <section
       id="localizacao"
-      className="relative py-20 sm:py-28 px-5 sm:px-8 bg-[#050505] overflow-hidden"
+      className="relative py-14 sm:py-20 px-5 sm:px-8 bg-[#0C0C11] overflow-hidden"
     >
       <div
         aria-hidden="true"

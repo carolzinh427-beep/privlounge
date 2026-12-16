@@ -184,20 +184,21 @@ export default function App() {
 
           <main className="flex-1">
             <Hero onOpenModal={setModalState} onOpenMenu={openMenu} />
-            <SectionDivider />
+            <SectionDivider from="#050505" to="#0C0C11" />
             <MenuHighlights
               onOpenMenu={openMenu}
               drinks={siteData.topDrinks}
               petiscos={siteData.topPetiscos}
             />
-            <SectionDivider />
+            <SectionDivider from="#0C0C11" to="#050505" />
             <EventsSchedule onSelectEvent={openEvent} events={siteData.events} />
-            <SectionDivider />
+            <SectionDivider from="#050505" to="#0C0C11" />
             <GallerySection items={siteData.gallery} />
-            <SectionDivider />
+            <SectionDivider from="#0C0C11" to="#050505" />
             <InstagramCta contact={siteData.contact} />
-            <SectionDivider />
+            <SectionDivider from="#050505" to="#0C0C11" />
             <LocationSection onOpenModal={setModalState} contact={siteData.contact} />
+            <SectionDivider from="#0C0C11" to="#050505" />
           </main>
 
           <Footer contact={siteData.contact} />

@@ -67,7 +67,7 @@ export default function GallerySection({ items = GALLERY_ITEMS }) {
   return (
     <section
       id="galeria"
-      className="relative py-16 sm:py-22 px-5 sm:px-8 bg-[#07070A]/80 overflow-hidden"
+      className="relative py-14 sm:py-20 px-5 sm:px-8 bg-[#0C0C11] overflow-hidden"
     >
       {/* Subtle background glow */}
       <div

@@ -1,42 +1,89 @@
-export default function SectionDivider() {
+// Curved wave divider: the previous section ends with a sweeping curve
+// and the next section begins with an opposite curve, joined by a glowing neon seam
+export default function SectionDivider({ from = '#050505', to = '#0C0C11' }) {
+  const topCurve = 'M0,88 C180,86 360,74 560,52 C760,30 1080,8 1440,8'
+  const bottomCurve = 'M0,92 C360,92 680,70 880,48 C1080,26 1260,14 1440,12'
+
   return (
     <div
       aria-hidden="true"
-      className="relative w-full py-6 sm:py-8 overflow-hidden bg-[#050505] select-none"
+      className="relative w-full h-14 sm:h-24 -my-px select-none pointer-events-none overflow-hidden"
+      style={{ backgroundColor: '#07070A' }}
     >
-      {/* Soft ambient neon glow centered behind the divider */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[460px] h-10 rounded-full bg-[#FF1E8E]/14 blur-[26px]" />
+      <svg
+        viewBox="0 0 1440 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 w-full h-full"
+      >
+        <defs>
+          <linearGradient id="dividerNeon" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#FF1E8E" stopOpacity="0" />
+            <stop offset="35%" stopColor="#FF1E8E" stopOpacity="0.9" />
+            <stop offset="65%" stopColor="#FF8CE8" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#E5C27A" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="dividerGold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="#E5C27A" stopOpacity="0" />
+            <stop offset="50%" stopColor="#E5C27A" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#FF1E8E" stopOpacity="0" />
+          </linearGradient>
+        </defs>
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 relative flex items-center justify-center">
-        {/* Primary laser rail with dual opposite traveling light beams */}
-        <div className="relative w-full h-[1.5px] bg-gradient-to-r from-transparent via-white/15 to-transparent overflow-hidden">
-          {/* Neon Pink primary beam (left -> right) */}
-          <div className="animate-divider-beam absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FF1E8E] to-[#FF8CE8]" />
-          {/* Champagne Gold counter beam (right -> left) */}
-          <div className="animate-divider-beam-reverse absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-[#E5C27A] to-transparent" />
-        </div>
+        {/* End of previous section */}
+        <path d={`M0,0 L1440,0 L1440,8 C1080,8 760,30 560,52 C360,74 180,86 0,88 Z`} fill={from} />
 
-        {/* Blurred under-glow line for real neon tube depth */}
-        <div className="pointer-events-none absolute inset-x-12 sm:inset-x-24 h-[3px] bg-gradient-to-r from-transparent via-[#FF1E8E]/35 to-transparent blur-[3px]" />
+        {/* Start of next section */}
+        <path d={`M0,100 L1440,100 L1440,12 C1260,14 1080,26 880,48 C680,70 360,92 0,92 Z`} fill={to} />
 
-        {/* Center Luxury Crest: flanking micro-dots + gold frame + pulsing neon diamond */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-3 bg-[#050505] px-4">
-          <span className="w-6 sm:w-10 h-px bg-gradient-to-r from-transparent to-[#E5C27A]/70" />
-          <span className="w-1 h-1 rounded-full bg-[#E5C27A]/80 shadow-[0_0_8px_#E5C27A]" />
+        {/* Soft glow under seams */}
+        <path
+          d={topCurve}
+          fill="none"
+          stroke="#FF1E8E"
+          strokeOpacity="0.25"
+          strokeWidth="6"
+          vectorEffect="non-scaling-stroke"
+          style={{ filter: 'blur(4px)' }}
+        />
 
-          <div className="relative flex items-center justify-center w-5 h-5">
-            {/* Expanding neon pulse wave */}
-            <span className="animate-divider-ring absolute w-2.5 h-2.5 border border-[#FF66B2]/80" />
-            {/* Outer champagne gold diamond frame */}
-            <span className="absolute w-3.5 h-3.5 rotate-45 border border-[#E5C27A]/65 bg-[#050505]" />
-            {/* Inner glowing neon pink diamond */}
-            <span className="animate-divider-core relative w-2 h-2 bg-gradient-to-br from-[#FF8CE8] via-[#FF1E8E] to-[#E5C27A] block" />
-          </div>
+        {/* Static hairlines */}
+        <path
+          d={topCurve}
+          fill="none"
+          stroke="url(#dividerNeon)"
+          strokeWidth="1.2"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d={bottomCurve}
+          fill="none"
+          stroke="url(#dividerGold)"
+          strokeWidth="1"
+          vectorEffect="non-scaling-stroke"
+        />
 
-          <span className="w-1 h-1 rounded-full bg-[#E5C27A]/80 shadow-[0_0_8px_#E5C27A]" />
-          <span className="w-6 sm:w-10 h-px bg-gradient-to-l from-transparent to-[#E5C27A]/70" />
-        </div>
-      </div>
+        {/* Animated traveling light pulses */}
+        <path
+          d={topCurve}
+          fill="none"
+          stroke="#FF8CE8"
+          strokeWidth="2"
+          strokeLinecap="round"
+          pathLength="100"
+          vectorEffect="non-scaling-stroke"
+          className="animate-divider-flow"
+        />
+        <path
+          d={bottomCurve}
+          fill="none"
+          stroke="#E5C27A"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          pathLength="100"
+          vectorEffect="non-scaling-stroke"
+          className="animate-divider-flow-reverse"
+        />
+      </svg>
     </div>
   )
 }

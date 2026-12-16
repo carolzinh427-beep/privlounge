@@ -13,7 +13,7 @@ export default function EventsSchedule({ onSelectEvent, events = UPCOMING_EVENTS
   return (
     <section
       id="agenda"
-      className="relative py-18 sm:py-26 px-4 sm:px-8 bg-[#08080B]/70"
+      className="relative py-14 sm:py-20 px-4 sm:px-8 bg-[#050505]"
     >
       <div
         aria-hidden="true"

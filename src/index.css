@@ -254,3 +254,33 @@
 .animate-divider-ring {
   animation: dividerRingExpand 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
+
+@keyframes dividerFlow {
+  0% {
+    stroke-dashoffset: 118;
+  }
+  100% {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes dividerFlowReverse {
+  0% {
+    stroke-dashoffset: -18;
+  }
+  100% {
+    stroke-dashoffset: 118;
+  }
+}
+
+.animate-divider-flow {
+  stroke-dasharray: 14 104;
+  filter: drop-shadow(0 0 6px #ff1e8e);
+  animation: dividerFlow 4.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.animate-divider-flow-reverse {
+  stroke-dasharray: 10 108;
+  filter: drop-shadow(0 0 5px #e5c27a);
+  animation: dividerFlowReverse 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
