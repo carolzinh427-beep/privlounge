@@ -21,7 +21,7 @@ export const TOP_DRINKS = [
     price: 'R$ 48',
     description:
       'Gin infusionado com hibisco e framboesa, vermute rosso, Campari e gelo cristalino lapidado',
-    image: '/images/drink-negroni.jpg',
+    image: '/images/menu/negroni.jpg',
   },
   {
     id: 'velvet-noir-martini',
@@ -30,7 +30,7 @@ export const TOP_DRINKS = [
     price: 'R$ 52',
     description:
       'Vodka premium, licor de amora negra, redução de lichia, limão siciliano e espuma de frutas vermelhas',
-    image: '/images/drink-martini.jpg',
+    image: '/images/menu/martini.jpg',
   },
 ]
 
@@ -43,7 +43,7 @@ export const TOP_PETISCOS = [
     price: 'R$ 78',
     description:
       'Trio de sliders de carne Wagyu grelhada no ponto, queijo brie derretido, cebola caramelizada e mel trufado',
-    image: '/images/food-sliders.jpg',
+    image: '/images/menu/brioches.jpg',
   },
   {
     id: 'camaroes-aioli-neon',
@@ -52,7 +52,7 @@ export const TOP_PETISCOS = [
     price: 'R$ 86',
     description:
       'Camarões rosa empanados em panko dourado com aioli cremoso de pimenta rosa e limão siciliano braseado',
-    image: '/images/food-prawns.jpg',
+    image: '/images/menu/camaroes.jpg',
   },
 ]
 
@@ -70,7 +70,7 @@ export const FULL_MENU_CATEGORIES = [
         price: 'R$ 48',
         description:
           'Gin infusionado com hibisco e framboesa, vermute rosso, Campari, twist de grapefruit defumado e gelo lapidado',
-        image: '/images/drink-negroni.jpg',
+        image: '/images/menu/negroni.jpg',
       },
       {
         id: 'c-velvet-noir',
@@ -79,7 +79,7 @@ export const FULL_MENU_CATEGORIES = [
         price: 'R$ 52',
         description:
           'Vodka premium, licor de amora negra, redução artesanal de lichia, limão siciliano e espuma de frutas vermelhas com pó de ouro',
-        image: '/images/drink-martini.jpg',
+        image: '/images/menu/martini.jpg',
       },
       {
         id: 'c-midnight-spritz',
@@ -88,10 +88,11 @@ export const FULL_MENU_CATEGORIES = [
         price: 'R$ 56',
         description:
           'Espumante brut rosé, licor de flor de sabugueiro, toque de pimenta rosa, morango fresco e aroma cítrico',
-        image: '/images/drink-spritz.jpg',
+        image: '/images/menu/spritz.jpg',
       },
       {
         id: 'c-neon-gin-tonic',
+        image: '/images/menu/gin-tonic.jpg',
         name: 'Neon Gin Tonic da Casa',
         tag: 'Assinatura',
         price: 'R$ 46',
@@ -100,6 +101,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'c-priv-moscow',
+        image: '/images/menu/moscow-mule.jpg',
         name: 'Priv Moscow Mule Rosé',
         tag: 'Clássico Priv',
         price: 'R$ 44',
@@ -123,6 +125,7 @@ export const FULL_MENU_CATEGORIES = [
     items: [
       {
         id: 'sa-pink-eclipse',
+        image: '/images/menu/pink-eclipse.jpg',
         name: 'Pink Eclipse Zero',
         tag: 'Mais Pedido',
         price: 'R$ 32',
@@ -131,6 +134,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'sa-velvet-berry',
+        image: '/images/menu/velvet-berry.jpg',
         name: 'Velvet Berry Spritz Zero',
         tag: 'Refrescante',
         price: 'R$ 34',
@@ -162,6 +166,7 @@ export const FULL_MENU_CATEGORIES = [
     items: [
       {
         id: 'cerv-heineken',
+        image: '/images/menu/cerveja-heineken.jpg',
         name: 'Heineken Long Neck',
         tag: 'Mais Pedida',
         price: 'R$ 18',
@@ -169,6 +174,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'cerv-corona',
+        image: '/images/menu/cerveja-corona.jpg',
         name: 'Corona Extra Long Neck',
         tag: 'Refrescante',
         price: 'R$ 20',
@@ -176,6 +182,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'cerv-stella',
+        image: '/images/menu/cerveja-stella.jpg',
         name: 'Stella Artois Long Neck',
         tag: 'Premium',
         price: 'R$ 18',
@@ -204,6 +211,7 @@ export const FULL_MENU_CATEGORIES = [
     items: [
       {
         id: 'beb-combo-vodka',
+        image: '/images/menu/combo-vodka.jpg',
         name: 'Combo Vodka Grey Goose e 5 Energéticos',
         tag: 'Camarote VIP',
         price: 'R$ 690',
@@ -211,6 +219,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'beb-combo-gin',
+        image: '/images/menu/combo-gin.jpg',
         name: 'Combo Gin Tanqueray e 5 Tônicas',
         tag: 'Mais Pedido',
         price: 'R$ 540',
@@ -232,6 +241,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'beb-redbull',
+        image: '/images/menu/energetico.jpg',
         name: 'Energético Red Bull',
         tag: 'Tradicional ou Sabores',
         price: 'R$ 22',
@@ -239,6 +249,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'beb-agua',
+        image: '/images/menu/agua.jpg',
         name: 'Água Mineral com ou sem Gás',
         tag: 'Gelada',
         price: 'R$ 10',
@@ -246,6 +257,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'beb-refri',
+        image: '/images/menu/refrigerante.jpg',
         name: 'Refrigerante Lata',
         tag: 'Gelado',
         price: 'R$ 12',
@@ -265,7 +277,7 @@ export const FULL_MENU_CATEGORIES = [
         price: 'R$ 78',
         description:
           'Trio de sliders de carne Wagyu grelhada no ponto, queijo brie derretido, cebola caramelizada no vinho tinto e mel trufado',
-        image: '/images/food-sliders.jpg',
+        image: '/images/menu/brioches.jpg',
       },
       {
         id: 'pet-camaroes',
@@ -274,7 +286,7 @@ export const FULL_MENU_CATEGORIES = [
         price: 'R$ 86',
         description:
           'Camarões rosa empanados em panko dourado, acompanhados de aioli cremoso de pimenta rosa e limão siciliano braseado',
-        image: '/images/food-prawns.jpg',
+        image: '/images/menu/camaroes.jpg',
       },
       {
         id: 'pet-tartar',
@@ -283,10 +295,11 @@ export const FULL_MENU_CATEGORIES = [
         price: 'R$ 74',
         description:
           'Filé mignon cortado na ponta da faca, azeite de trufas negras, gema curada, flor de sal e chips artesanais de raiz',
-        image: '/images/food-tartare.jpg',
+        image: '/images/menu/tartare.jpg',
       },
       {
         id: 'pet-batata-trufada',
+        image: '/images/menu/fritas-trufadas.jpg',
         name: 'Fritas Trufadas com Parmesão',
         tag: 'Para Compartilhar com a Galera',
         price: 'R$ 48',
@@ -295,6 +308,7 @@ export const FULL_MENU_CATEGORIES = [
       },
       {
         id: 'pet-dadinho',
+        image: '/images/menu/dadinhos.jpg',
         name: 'Dadinhos de Tapioca com Geleia de Pimenta',
         tag: 'Clássico da Noite',
         price: 'R$ 46',
@@ -322,7 +336,7 @@ export const UPCOMING_EVENTS = [
     title: 'PINK VELVET NIGHTS',
     djHeadline: 'DJ Vintage Noir, Luna K e Sax Live',
     genre: 'Afro House e Melodic Techno',
-    image: '/images/event-pink-velvet.jpg',
+    image: '/images/shows/pink-velvet.jpg',
     about:
       'Uma noite imersiva de Afro House e Melodic Techno com iluminação cênica rosa neon, performance de sax ao vivo e curadoria VIP do PRIV LOUNGE',
     schedule: [
@@ -397,7 +411,7 @@ export const UPCOMING_EVENTS = [
     title: 'PANTHER AFTER DARK',
     djHeadline: 'DJ Kairo, MC Bellatrix e Resident Priv',
     genre: 'Open Format, Hip Hop e Funk Chic',
-    image: '/images/event-panther-dark.jpg',
+    image: '/images/shows/panther-dark.jpg',
     about:
       'O sábado mais disputado de Vila Velha ES reunindo Hip Hop, Open Format e Funk Chic com show ao vivo e experiência completa de camarotes',
     schedule: [
@@ -472,7 +486,7 @@ export const UPCOMING_EVENTS = [
     title: 'MIDNIGHT CHAMPAGNE CLUB',
     djHeadline: 'Sasha Vance, Duo Velvet e Live Percussion',
     genre: 'Deep House e Nu Disco',
-    image: '/images/event-midnight-champagne.jpg',
+    image: '/images/shows/midnight-champagne.jpg',
     about:
       'Quinta feira sofisticada com Deep House, Nu Disco e percussão ao vivo para brindar com espumantes e coquetelaria autoral',
     schedule: [
@@ -537,7 +551,7 @@ export const UPCOMING_EVENTS = [
     title: 'SUNSET TO NEON SESSION',
     djHeadline: 'DJ Dante e Marina Solis Live Vocal',
     genre: 'Soul e Vocal House',
-    image: '/images/event-sunset-neon.jpg',
+    image: '/images/shows/sunset-neon.jpg',
     about:
       'O domingo perfeito para começar cedo com vocal ao vivo, soul moderno e vocal house em clima intimista de alto padrão',
     schedule: [

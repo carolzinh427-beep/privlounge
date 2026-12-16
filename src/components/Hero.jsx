@@ -1,7 +1,24 @@
+import { useState, useEffect } from 'react'
 import { Ticket, ArrowRight } from 'lucide-react'
 import { MENU_URL } from '../data/loungeData'
 
+// Only the video for the current screen size is loaded (saves ~3MB of mobile data)
+function useIsDesktop() {
+  const query = '(min-width: 768px)'
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches,
+  )
+  useEffect(() => {
+    const mql = window.matchMedia(query)
+    const onChange = (e) => setIsDesktop(e.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }, [])
+  return isDesktop
+}
+
 export default function Hero({ onOpenModal, onOpenMenu }) {
+  const isDesktop = useIsDesktop()
   const handleMenuClick = (e) => {
     e.preventDefault()
     onOpenMenu()
@@ -14,15 +31,17 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
       {/* ==================== DESKTOP HERO (VIDEO + EXACT TYPOGRAPHY POSITION) ==================== */}
       <div className="hidden md:block relative w-full h-[calc(100vh-5rem)] max-h-[820px] min-h-[520px] bg-[#000000] overflow-hidden">
         {/* 1080p Panther Video — object-contain so head/ears are NEVER cut off, plays once and stops */}
-        <video
-          src="/videos/hero-desktop.mp4"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE olhando para o lado"
-          className="animate-hero-fade pointer-events-none absolute right-0 bottom-0 h-full w-auto max-w-full object-contain object-right-bottom select-none"
-        />
+        {isDesktop && (
+          <video
+            src="/videos/hero-desktop.mp4"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE olhando para o lado"
+            className="animate-hero-fade pointer-events-none absolute right-0 bottom-0 h-full w-auto max-w-full object-contain object-right-bottom select-none"
+          />
+        )}
 
         {/* Subtle bottom shadow at end of Desktop Hero */}
         <div
@@ -82,15 +101,17 @@ export default function Hero({ onOpenModal, onOpenMenu }) {
       <div className="md:hidden relative w-full bg-[#000000] flex flex-col items-center text-center">
         {/* 9:16 Vertical Stage matching exact reference proportions */}
         <div className="relative w-full aspect-[9/16] max-h-[86svh] bg-[#000000] overflow-hidden">
-          <video
-            src="/videos/hero-mobile.mp4"
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE"
-            className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-contain object-bottom select-none"
-          />
+          {!isDesktop && (
+            <video
+              src="/videos/hero-mobile.mp4"
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              aria-label="Animação da Mascote Pantera Rosa 3D do PRIV LOUNGE"
+              className="animate-hero-fade pointer-events-none absolute inset-0 w-full h-full object-contain object-bottom select-none"
+            />
+          )}
 
           {/* Exact PRIV LOUNGE neon typography anchored in the black space right above the panther */}
           <div className="relative z-10 w-full pt-[7%] px-4 flex flex-col items-center">
