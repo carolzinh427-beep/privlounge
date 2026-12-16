@@ -9,6 +9,7 @@ export default function CartDrawer({
   onUpdateQty,
   onRemoveItem,
   onClearCart,
+  contact = CONTACT_INFO,
 }) {
   const [customerName, setCustomerName] = useState('')
   const [customerPhone, setCustomerPhone] = useState('')
@@ -39,7 +40,7 @@ export default function CartDrawer({
   const whatsappText = encodeURIComponent(
     `Olá PRIV LOUNGE quero finalizar meu pedido VIP Nome ${customerName || 'Convidado VIP'} WhatsApp ${customerPhone || ''} Itens ${orderLines} Total R$ ${total}`,
   )
-  const whatsappUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${whatsappText}`
+  const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${whatsappText}`
 
   const handleCheckout = (e) => {
     e.preventDefault()

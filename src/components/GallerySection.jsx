@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { GALLERY_ITEMS } from '../data/loungeData'
 
-export default function GallerySection() {
+export default function GallerySection({ items = GALLERY_ITEMS }) {
   const [lightboxItem, setLightboxItem] = useState(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const mobileTrackRef = useRef(null)
@@ -27,7 +27,7 @@ export default function GallerySection() {
       if (Date.now() < pauseUntilRef.current) return
 
       setActiveIndex((prev) => {
-        const next = (prev + 1) % GALLERY_ITEMS.length
+        const next = (prev + 1) % items.length
         track.scrollTo({
           left: next * track.clientWidth,
           behavior: 'smooth',
@@ -37,13 +37,13 @@ export default function GallerySection() {
     }, 2000)
 
     return () => window.clearInterval(interval)
-  }, [lightboxItem])
+  }, [lightboxItem, items.length])
 
   const handleMobileScroll = () => {
     const track = mobileTrackRef.current
     if (!track || track.clientWidth === 0) return
     const idx = Math.round(track.scrollLeft / track.clientWidth)
-    if (idx !== activeIndex && idx >= 0 && idx < GALLERY_ITEMS.length) {
+    if (idx !== activeIndex && idx >= 0 && idx < items.length) {
       setActiveIndex(idx)
     }
   }
@@ -92,7 +92,7 @@ export default function GallerySection() {
             className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-2xl"
             style={{ scrollbarWidth: 'none' }}
           >
-            {GALLERY_ITEMS.map((item) => (
+            {items.map((item) => (
               <div key={item.id} className="w-full shrink-0 snap-center px-1">
                 <button
                   type="button"
@@ -115,7 +115,7 @@ export default function GallerySection() {
 
           {/* Slide Indicators */}
           <div className="flex items-center justify-center gap-2 mt-4">
-            {GALLERY_ITEMS.map((item, idx) => (
+            {items.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"

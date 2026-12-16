@@ -1,7 +1,7 @@
 import { Phone, Clock, Sparkles, MessageCircle, Crown } from 'lucide-react'
 import { CONTACT_INFO } from '../data/loungeData'
 
-export default function LocationSection({ onOpenModal }) {
+export default function LocationSection({ onOpenModal, contact = CONTACT_INFO }) {
   return (
     <section
       id="localizacao"
@@ -33,7 +33,7 @@ export default function LocationSection({ onOpenModal }) {
                 />
                 <div>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-[#FF1E8E]/20 border border-[#FF1E8E]/45 text-[#FF66B2] mb-1">
-                    {CONTACT_INFO.city}
+                    {contact.city}
                   </span>
                   <h3 className="font-display text-3xl tracking-wider text-white uppercase">
                     PRIV CLUB
@@ -47,7 +47,7 @@ export default function LocationSection({ onOpenModal }) {
                 <li>Camarotes Exclusivos</li>
                 <li>Sua noite começa aqui</li>
                 <li className="text-[#E5C27A] font-medium">
-                  {CONTACT_INFO.city}
+                  {contact.city}
                 </li>
               </ul>
 
@@ -56,17 +56,17 @@ export default function LocationSection({ onOpenModal }) {
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-[#FF66B2] shrink-0" />
                   <a
-                    href={CONTACT_INFO.whatsappUrl}
+                    href={contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#FF66B2] transition-colors font-medium"
                   >
-                    WhatsApp Concierge {CONTACT_INFO.phoneDisplay}
+                    WhatsApp Concierge {contact.phoneDisplay}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-[#E5C27A] shrink-0" />
-                  <span>{CONTACT_INFO.hours}</span>
+                  <span>{contact.hours}</span>
                 </div>
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function LocationSection({ onOpenModal }) {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={CONTACT_INFO.whatsappUrl}
+                href={contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="neon-button flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-white"
@@ -116,7 +116,7 @@ export default function LocationSection({ onOpenModal }) {
                   <Sparkles className="w-3 h-3 text-[#E5C27A]" />
                   PRIV LOUNGE
                 </p>
-                <p className="text-[11px] text-[#FF66B2]">{CONTACT_INFO.city}</p>
+                <p className="text-[11px] text-[#FF66B2]">{contact.city}</p>
               </div>
             </div>
           </div>

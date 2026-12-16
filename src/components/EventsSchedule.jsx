@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Clock, Ticket, ChevronLeft, ChevronRight } from 'lucide-react'
 import { UPCOMING_EVENTS } from '../data/loungeData'
 
-export default function EventsSchedule({ onSelectEvent }) {
+export default function EventsSchedule({ onSelectEvent, events = UPCOMING_EVENTS }) {
   const rowRef = useRef(null)
 
   const scrollRow = (dir) => {
@@ -55,7 +55,7 @@ export default function EventsSchedule({ onSelectEvent }) {
           className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-3 -mx-4 px-4 sm:mx-0 sm:px-0"
           style={{ scrollbarWidth: 'none' }}
         >
-          {UPCOMING_EVENTS.map((event) => (
+          {events.map((event) => (
             <article
               key={event.id}
               onClick={() => onSelectEvent(event.slug)}

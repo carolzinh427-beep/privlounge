@@ -36,7 +36,11 @@ function MenuCard({ item }) {
   )
 }
 
-export default function MenuHighlights({ onOpenMenu }) {
+export default function MenuHighlights({
+  onOpenMenu,
+  drinks = TOP_DRINKS,
+  petiscos = TOP_PETISCOS,
+}) {
   const handleMenuClick = (e) => {
     e.preventDefault()
     onOpenMenu()
@@ -82,7 +86,7 @@ export default function MenuHighlights({ onOpenMenu }) {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-6">
-            {TOP_DRINKS.map((drink) => (
+            {drinks.map((drink) => (
               <MenuCard key={drink.id} item={drink} />
             ))}
           </div>
@@ -103,7 +107,7 @@ export default function MenuHighlights({ onOpenMenu }) {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-6">
-            {TOP_PETISCOS.map((food) => (
+            {petiscos.map((food) => (
               <MenuCard key={food.id} item={food} />
             ))}
           </div>

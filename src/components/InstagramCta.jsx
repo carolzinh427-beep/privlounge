@@ -1,7 +1,7 @@
 import { Instagram, ArrowUpRight } from 'lucide-react'
 import { CONTACT_INFO } from '../data/loungeData'
 
-export default function InstagramCta() {
+export default function InstagramCta({ contact = CONTACT_INFO }) {
   return (
     <section
       aria-label="Instagram oficial do PRIV LOUNGE"
@@ -23,13 +23,13 @@ export default function InstagramCta() {
                 Acompanhe o <span className="text-[#FF1E8E] neon-text">PRIV LOUNGE</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                Bastidores, agenda semanal, novidades e momentos exclusivos em Vila Velha ES
+                Bastidores, agenda semanal, novidades e momentos exclusivos em {contact.city}
               </p>
             </div>
           </div>
 
           <a
-            href={CONTACT_INFO.instagram}
+            href={contact.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className="neon-button shrink-0 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white tracking-wide w-full sm:w-auto"

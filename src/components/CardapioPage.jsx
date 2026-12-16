@@ -20,15 +20,19 @@ const CATEGORY_ICONS = {
   petiscos: UtensilsCrossed,
 }
 
-export default function CardapioPage({ onBackHome, onOpenModal }) {
+export default function CardapioPage({
+  onBackHome,
+  onOpenModal,
+  categories = FULL_MENU_CATEGORIES,
+  contact,
+}) {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [query, setQuery] = useState('')
 
   const filteredCategories = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return FULL_MENU_CATEGORIES.filter(
-      (cat) => selectedCategory === 'all' || cat.id === selectedCategory,
-    )
+    return categories
+      .filter((cat) => selectedCategory === 'all' || cat.id === selectedCategory)
       .map((cat) => ({
         ...cat,
         items: q
@@ -41,7 +45,7 @@ export default function CardapioPage({ onBackHome, onOpenModal }) {
           : cat.items,
       }))
       .filter((cat) => cat.items.length > 0)
-  }, [selectedCategory, query])
+  }, [selectedCategory, query, categories])
 
   return (
     <div className="min-h-screen bg-[#050505] text-white flex flex-col">
@@ -136,7 +140,7 @@ export default function CardapioPage({ onBackHome, onOpenModal }) {
               Todos os Itens
             </button>
 
-            {FULL_MENU_CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const active = selectedCategory === cat.id
               return (
                 <button
@@ -245,7 +249,7 @@ export default function CardapioPage({ onBackHome, onOpenModal }) {
         </div>
       </main>
 
-      <Footer />
+      <Footer contact={contact} />
     </div>
   )
 }

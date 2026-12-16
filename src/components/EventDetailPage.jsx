@@ -16,6 +16,7 @@ import Footer from './Footer'
 
 export default function EventDetailPage({
   event,
+  contact = CONTACT_INFO,
   onBackHome,
   cartItems,
   cartCount,
@@ -128,7 +129,7 @@ export default function EventDetailPage({
                 </span>
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F0F14] border border-white/10">
                   <MapPin className="w-4 h-4 text-[#FF66B2]" />
-                  {CONTACT_INFO.city}
+                  {contact.city}
                 </span>
               </div>
 
@@ -379,7 +380,7 @@ export default function EventDetailPage({
         </div>
       </main>
 
-      <Footer />
+      <Footer contact={contact} />
     </div>
   )
 }

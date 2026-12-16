@@ -12,10 +12,14 @@ import ReservationModal from './components/ReservationModal'
 import CardapioPage from './components/CardapioPage'
 import EventDetailPage from './components/EventDetailPage'
 import CartDrawer from './components/CartDrawer'
-import { UPCOMING_EVENTS } from './data/loungeData'
+import AdminPage from './components/AdminPage'
+import { loadSiteData, saveSiteData, resetSiteData } from './data/siteStore'
 
 function parseRoute() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path === '/adm' || path === '/admin') {
+    return { page: 'adm', slug: null }
+  }
   if (path === '/cardapio') {
     return { page: 'cardapio', slug: null }
   }
@@ -38,6 +42,7 @@ function loadInitialCart() {
 export default function App() {
   const [modalState, setModalState] = useState(null)
   const [route, setRoute] = useState(parseRoute)
+  const [siteData, setSiteData] = useState(loadSiteData)
   const [cartItems, setCartItems] = useState(loadInitialCart)
   const [cartOpen, setCartOpen] = useState(false)
   const savedHomeScrollRef = useRef(0)
@@ -92,6 +97,20 @@ export default function App() {
     })
   }
 
+  const handleSaveSiteData = (nextData) => {
+    const res = saveSiteData(nextData)
+    if (res.ok) {
+      setSiteData(nextData)
+    }
+    return res
+  }
+
+  const handleResetSiteData = () => {
+    const defaults = resetSiteData()
+    setSiteData(defaults)
+    return defaults
+  }
+
   const addToCart = (newItem) => {
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === newItem.id)
@@ -124,16 +143,29 @@ export default function App() {
 
   const activeEvent =
     route.page === 'evento'
-      ? UPCOMING_EVENTS.find((ev) => ev.slug === route.slug) || UPCOMING_EVENTS[0]
+      ? siteData.events.find((ev) => ev.slug === route.slug) || siteData.events[0]
       : null
 
   return (
     <div className="min-h-screen bg-[#050505] text-white flex flex-col">
-      {route.page === 'cardapio' ? (
-        <CardapioPage onBackHome={backHome} onOpenModal={setModalState} />
+      {route.page === 'adm' ? (
+        <AdminPage
+          siteData={siteData}
+          onSaveSiteData={handleSaveSiteData}
+          onResetSiteData={handleResetSiteData}
+          onBackHome={backHome}
+        />
+      ) : route.page === 'cardapio' ? (
+        <CardapioPage
+          onBackHome={backHome}
+          onOpenModal={setModalState}
+          categories={siteData.menuCategories}
+          contact={siteData.contact}
+        />
       ) : route.page === 'evento' && activeEvent ? (
         <EventDetailPage
           event={activeEvent}
+          contact={siteData.contact}
           onBackHome={backHome}
           cartItems={cartItems}
           cartCount={cartCount}
@@ -153,18 +185,22 @@ export default function App() {
           <main className="flex-1">
             <Hero onOpenModal={setModalState} onOpenMenu={openMenu} />
             <SectionDivider />
-            <MenuHighlights onOpenMenu={openMenu} />
+            <MenuHighlights
+              onOpenMenu={openMenu}
+              drinks={siteData.topDrinks}
+              petiscos={siteData.topPetiscos}
+            />
             <SectionDivider />
-            <EventsSchedule onSelectEvent={openEvent} />
+            <EventsSchedule onSelectEvent={openEvent} events={siteData.events} />
             <SectionDivider />
-            <GallerySection />
+            <GallerySection items={siteData.gallery} />
             <SectionDivider />
-            <InstagramCta />
+            <InstagramCta contact={siteData.contact} />
             <SectionDivider />
-            <LocationSection onOpenModal={setModalState} />
+            <LocationSection onOpenModal={setModalState} contact={siteData.contact} />
           </main>
 
-          <Footer />
+          <Footer contact={siteData.contact} />
         </>
       )}
 
@@ -175,11 +211,14 @@ export default function App() {
         onUpdateQty={updateQty}
         onRemoveItem={removeItem}
         onClearCart={clearCart}
+        contact={siteData.contact}
       />
 
       <ReservationModal
         modalState={modalState}
         onClose={() => setModalState(null)}
+        contact={siteData.contact}
+        events={siteData.events}
       />
     </div>
   )

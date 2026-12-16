@@ -1,7 +1,7 @@
 import { Instagram, MessageCircle } from 'lucide-react'
 import { CONTACT_INFO } from '../data/loungeData'
 
-export default function Footer() {
+export default function Footer({ contact = CONTACT_INFO }) {
   return (
     <footer className="border-t border-white/10 bg-[#050505] py-6 px-5 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
@@ -18,14 +18,14 @@ export default function Footer() {
             </span>
             <span className="font-lounge text-[9px] text-[#FF66B2] uppercase">LOUNGE</span>
           </a>
-          <span>{CONTACT_INFO.address}</span>
+          <span>{contact.address}</span>
           <a
-            href={CONTACT_INFO.whatsappUrl}
+            href={contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-zinc-300 hover:text-[#FF66B2] transition-colors"
           >
-            {CONTACT_INFO.phoneDisplay}
+            {contact.phoneDisplay}
           </a>
         </div>
 
@@ -33,7 +33,7 @@ export default function Footer() {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2.5">
             <a
-              href={CONTACT_INFO.instagram}
+              href={contact.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram do Priv Lounge"
@@ -42,7 +42,7 @@ export default function Footer() {
               <Instagram className="w-4 h-4" />
             </a>
             <a
-              href={CONTACT_INFO.whatsappUrl}
+              href={contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp do Priv Lounge"

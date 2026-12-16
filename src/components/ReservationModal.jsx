@@ -2,12 +2,17 @@ import { useState, useEffect } from 'react'
 import { X, Ticket, Crown, CheckCircle2, MessageCircle } from 'lucide-react'
 import { CONTACT_INFO, UPCOMING_EVENTS } from '../data/loungeData'
 
-export default function ReservationModal({ modalState, onClose }) {
+export default function ReservationModal({
+  modalState,
+  onClose,
+  contact = CONTACT_INFO,
+  events = UPCOMING_EVENTS,
+}) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [guests, setGuests] = useState('2')
   const [eventChoice, setEventChoice] = useState(
-    modalState?.eventName || `${UPCOMING_EVENTS[0].dayLabel} ${UPCOMING_EVENTS[0].title}`,
+    modalState?.eventName || `${events[0]?.dayLabel || ''} ${events[0]?.title || ''}`,
   )
   const [submitted, setSubmitted] = useState(false)
 
@@ -15,10 +20,10 @@ export default function ReservationModal({ modalState, onClose }) {
     if (modalState) {
       setSubmitted(false)
       setEventChoice(
-        modalState.eventName || `${UPCOMING_EVENTS[0].dayLabel} ${UPCOMING_EVENTS[0].title}`,
+        modalState.eventName || `${events[0]?.dayLabel || ''} ${events[0]?.title || ''}`,
       )
     }
-  }, [modalState])
+  }, [modalState, events])
 
   useEffect(() => {
     if (!modalState) return
@@ -39,7 +44,7 @@ export default function ReservationModal({ modalState, onClose }) {
   const whatsappMessage = encodeURIComponent(
     `Olá PRIV LOUNGE quero confirmar ${modalState.tierName || modalState.title} Evento ${eventChoice} Nome ${name || 'Convidado VIP'} Pessoas ${guests}`,
   )
-  const whatsappDirectUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${whatsappMessage}`
+  const whatsappDirectUrl = `https://wa.me/${contact.whatsappNumber}?text=${whatsappMessage}`
 
   return (
     <div
@@ -140,7 +145,7 @@ export default function ReservationModal({ modalState, onClose }) {
                   onChange={(e) => setEventChoice(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-[#15151B] border border-white/10 text-sm text-white focus:outline-none focus:border-[#FF1E8E]"
                 >
-                  {UPCOMING_EVENTS.map((ev) => {
+                  {events.map((ev) => {
                     const label = `${ev.dayLabel} ${ev.title}`
                     return (
                       <option key={ev.id} value={label}>
